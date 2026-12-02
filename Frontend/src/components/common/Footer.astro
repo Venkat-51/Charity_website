@@ -1,0 +1,108 @@
+---
+import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
+---
+
+<footer class="w-full bg-brand-navy-dark text-slate-300 border-t border-slate-800 mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-10">
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <a
+          class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-white/20 shadow-sm self-start hover:opacity-95 transition-opacity"
+          href="/"
+        >
+          <img
+            src={SITE_INFO.footerEmblemLogo}
+            alt="RISE Foundation Tree Emblem"
+            class="h-9 w-auto object-contain"
+          />
+          <img
+            src={SITE_INFO.wordmarkLogo}
+            alt="RISE Foundation Leicestershire - Sharing is Caring"
+            class="h-7 w-auto object-contain"
+          />
+        </a>
+        <p class="text-sm text-slate-300 leading-relaxed max-w-md">
+          Empowering Leicestershire communities through healthcare mentorship, youth development, and civic service. Working across generations to cultivate sustainable community growth.
+        </p>
+        <div class="inline-flex items-center gap-2 text-accent-gold text-xs font-semibold">
+          <span class="material-symbols-outlined text-[18px]">verified</span>
+          <span>Registered Charity No. {SITE_INFO.charityNumber} in England &amp; Wales</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-3">
+        <h4 class="text-sm text-white font-bold tracking-tight">Quick Links</h4>
+        <ul class="flex flex-col gap-2 text-sm text-slate-400">
+          {
+            NAV_LINKS.map((link) => (
+              <li>
+                <a class="hover:text-accent-gold transition-colors" href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-3">
+        <h4 class="text-sm text-white font-bold tracking-tight">Get Involved</h4>
+        <ul class="flex flex-col gap-2 text-sm text-slate-400">
+          <li>
+            <a class="hover:text-accent-gold transition-colors" href="/contact">Volunteer</a>
+          </li>
+          <li>
+            <a
+              class="hover:text-accent-gold transition-colors"
+              href={SITE_INFO.donateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Donate
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-accent-gold transition-colors" href="/programmes">MMI Practice Day</a>
+          </li>
+          <li>
+            <a class="hover:text-accent-gold transition-colors" href="/rise-careers">Career Mentorship</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <h4 class="text-sm text-white font-bold tracking-tight">Contact &amp; Support</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Get in touch with our Leicestershire team for enquiries and programme assistance.
+        </p>
+        <div class="flex flex-col gap-2.5 mt-1 text-xs text-slate-300">
+          <a class="hover:text-white transition-colors flex items-center gap-2" href={SITE_INFO.phoneHref}>
+            <span class="material-symbols-outlined text-[16px] text-accent-gold">call</span>
+            <span>Helpline: {SITE_INFO.phone}</span>
+          </a>
+          <a class="hover:text-white transition-colors flex items-center gap-2" href={SITE_INFO.emailHref}>
+            <span class="material-symbols-outlined text-[16px] text-emerald-400">mail</span>
+            <span>{SITE_INFO.email}</span>
+          </a>
+          <div class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[16px] text-accent-gold">location_on</span>
+            <span>{SITE_INFO.region}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p class="text-center md:text-left">
+        © 2026 {SITE_INFO.name}. Registered Charity No. {SITE_INFO.charityNumber}. Official Motto: {SITE_INFO.motto}
+      </p>
+      <div class="flex flex-wrap justify-center items-center gap-4">
+        <a class="hover:text-white transition-colors" href="/contact">Privacy Policy</a>
+        <span class="text-slate-600">|</span>
+        <a class="hover:text-white transition-colors" href="/contact">Terms of Use</a>
+        <span class="text-slate-600">|</span>
+        <a class="hover:text-white transition-colors" href="/contact">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>

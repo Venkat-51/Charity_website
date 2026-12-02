@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/contact/ContactForm';
+---
+
+<BaseLayout title="Get in Touch | RISE Foundation UK">
+  <div class="flex flex-col w-full">
+    <!-- Top Decorative Micro-Accent -->
+    <div class="w-full bg-gradient-to-r from-primary via-secondary to-accent-gold h-1"></div>
+
+    <!-- Page Introduction Banner -->
+    <section class="w-full py-space-xl bg-surface-canvas relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-light text-secondary text-label-sm font-label-sm mb-4">
+            <span class="material-symbols-outlined text-[16px]">support_agent</span>
+            <span>We are here to support our community</span>
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-brand-navy-dark tracking-tight">
+            Get in Touch
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mt-3">
+            We would love to hear from you. Whether you have questions about our MMI Programme, wish to volunteer your clinical expertise, or seek to partner across Leicestershire.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Two-Column Interactive Hub -->
+    <section class="w-full pb-space-2xl bg-surface-canvas">
+      <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+          <!-- Left Column: Touchpoints & Departmental Pathways -->
+          <div class="lg:col-span-5 flex flex-col gap-space-lg">
+            <div class="bg-surface-card rounded-xl p-space-lg shadow-sm">
+              <h2 class="font-headline-sm text-headline-sm text-brand-navy-dark mb-space-md flex items-center justify-between">
+                <span>Official Channels</span>
+                <span class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-container text-primary font-semibold">UK Central</span>
+              </h2>
+              <div class="flex flex-col gap-space-md">
+                <a class="group flex items-start gap-4 p-3.5 rounded-lg bg-surface hover:bg-teal-light transition-colors" href="tel:03301201890">
+                  <div class="w-11 h-11 rounded-lg bg-surface-card shadow-sm flex items-center justify-center text-secondary group-hover:scale-105 transition-transform shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">phone_in_talk</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Community Helpline</div>
+                    <div class="font-title-lg text-title-lg text-brand-navy-dark font-bold group-hover:text-secondary transition-colors">0330 120 1890</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Mon – Fri, 9:00am – 5:00pm GMT</div>
+                  </div>
+                </a>
+
+                <a class="group flex items-start gap-4 p-3.5 rounded-lg bg-surface hover:bg-teal-light transition-colors" href="mailto:info@risefoundationuk.com">
+                  <div class="w-11 h-11 rounded-lg bg-surface-card shadow-sm flex items-center justify-center text-secondary group-hover:scale-105 transition-transform shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">mail</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">General Inquiries</div>
+                    <div class="font-title-lg text-title-lg text-brand-navy-dark font-bold truncate group-hover:text-secondary transition-colors">info@risefoundationuk.com</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Responses typically within 24 hours</div>
+                  </div>
+                </a>
+
+                <div class="flex items-start gap-4 p-3.5 rounded-lg bg-surface">
+                  <div class="w-11 h-11 rounded-lg bg-surface-card shadow-sm flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">location_on</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Operational Base</div>
+                    <div class="font-title-lg text-title-lg text-brand-navy-dark font-bold">Leicestershire, United Kingdom</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                      Serving urban and rural communities across Leicester &amp; the East Midlands
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-card rounded-xl p-space-lg shadow-sm">
+              <h3 class="font-title-lg text-title-lg text-brand-navy-dark mb-3">Direct Programme Desks</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Need dedicated guidance? You can reach the specialist coordination teams directly:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a class="flex flex-col p-3 rounded-lg bg-teal-light hover:bg-secondary-container transition-colors group" href="mailto:mmi@risefoundationuk.com">
+                  <div class="flex items-center gap-1.5 text-secondary font-semibold font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[18px]">school</span>
+                    <span>MMI &amp; Mentorship</span>
+                  </div>
+                  <span class="font-body-sm text-body-sm text-brand-navy-dark mt-1 truncate font-medium group-hover:text-secondary">
+                    mmi@risefoundationuk.com
+                  </span>
+                </a>
+                <a class="flex flex-col p-3 rounded-lg bg-green-light hover:bg-[#d8efda] transition-colors group" href="mailto:volunteer@risefoundationuk.com">
+                  <div class="flex items-center gap-1.5 text-secondary font-semibold font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[18px]">group_add</span>
+                    <span>Volunteer Network</span>
+                  </div>
+                  <span class="font-body-sm text-body-sm text-brand-navy-dark mt-1 truncate font-medium group-hover:text-secondary">
+                    volunteer@risefoundationuk.com
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Contact Form (React Island) -->
+          <div class="lg:col-span-7">
+            <ContactForm client:load />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

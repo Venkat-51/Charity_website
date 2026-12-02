@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommunityGallery from '../components/gallery/CommunityGallery';
+---
+
+<BaseLayout title="Community Gallery | RISE Foundation UK">
+  <div class="flex flex-col w-full">
+    <!-- Top Hero Section -->
+    <section class="relative w-full bg-gradient-to-b from-surface via-surface-canvas to-surface-canvas py-space-xl overflow-hidden">
+      <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-extrabold">
+              Community Gallery
+            </h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+              Capturing moments of growth, fellowship, youth empowerment, and volunteering across Leicestershire.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Gallery & Lightbox React Island -->
+    <CommunityGallery client:load />
+  </div>
+</BaseLayout>

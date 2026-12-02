@@ -1,0 +1,83 @@
+---
+import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
+import HeaderControls from './HeaderControls';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all">
+  <!-- Top Utility Bar -->
+  <div class="bg-[#0f172a] text-white py-2 px-4 sm:px-6 lg:px-8 text-xs font-medium border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+      <div class="flex items-center flex-wrap justify-center sm:justify-start gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="tracking-wide">
+          Registered Charity No. {SITE_INFO.charityNumber} (England &amp; Wales) • Leicestershire Community •{' '}
+          <strong className="text-accent-gold font-semibold" class="text-accent-gold font-semibold">
+            {SITE_INFO.motto}
+          </strong>
+        </span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-300 font-normal">
+        <a class="hover:text-white transition-colors flex items-center gap-1.5" href={SITE_INFO.phoneHref}>
+          <span class="material-symbols-outlined text-[15px] text-[#d97706]">call</span>
+          <span>{SITE_INFO.phone}</span>
+        </a>
+        <span class="text-white/20">|</span>
+        <a class="hover:text-white transition-colors flex items-center gap-1.5" href={SITE_INFO.emailHref}>
+          <span class="material-symbols-outlined text-[15px] text-emerald-400">mail</span>
+          <span>{SITE_INFO.email}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <div class="h-20 bg-white/95 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-2 xl:gap-4">
+      <a class="flex items-center gap-2.5 sm:gap-3 shrink-0 group" href="/" aria-label="RISE Foundation Home">
+        <img
+          src={SITE_INFO.emblemLogo}
+          alt="RISE Foundation Tree Emblem"
+          class="h-10 sm:h-11 w-auto object-contain shrink-0"
+        />
+        <img
+          src={SITE_INFO.wordmarkLogo}
+          alt="RISE Foundation Leicestershire - Sharing is Caring"
+          class="h-7 sm:h-8 w-auto object-contain hidden sm:block shrink-0"
+        />
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 font-medium whitespace-nowrap">
+        {
+          NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(link.href);
+            return (
+              <a
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'px-2 xl:px-2.5 py-2 text-[13px] xl:text-[14px] transition-colors whitespace-nowrap',
+                  isActive
+                    ? 'text-secondary font-bold border-b-2 border-secondary rounded-t-lg'
+                    : 'text-slate-600 hover:text-secondary hover:bg-slate-50 rounded-lg',
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <HeaderControls client:load currentPath={currentPath} />
+    </div>
+  </div>
+</header>

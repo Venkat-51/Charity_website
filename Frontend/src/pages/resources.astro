@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResourcesManager from '../components/resources/ResourcesManager';
+---
+
+<BaseLayout title="Useful Resources | RISE Foundation UK">
+  <div class="flex flex-col w-full">
+    <!-- Hero Section -->
+    <section class="w-full bg-gradient-to-br from-brand-navy-dark via-primary-container to-primary text-on-primary relative overflow-hidden py-space-xl">
+      <div class="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-12 -top-12 w-80 h-80 rounded-full bg-accent-gold/10 blur-2xl pointer-events-none"></div>
+      <div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin relative z-10">
+        <div class="max-w-3xl space-y-space-md">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/20 text-secondary-fixed">
+            <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+            <span class="font-label-sm text-label-sm font-bold tracking-wide uppercase">Official Documents &amp; Forms</span>
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-surface-bright tracking-tight leading-tight">
+            Useful Resources
+          </h1>
+          <p class="font-body-lg text-body-lg text-surface-container leading-relaxed">
+            Access important application forms, project governance documents, and funding guidance provided directly by RISE Foundation UK for community groups and project partners.
+          </p>
+          <div class="pt-4 flex flex-wrap items-center gap-3 md:gap-6">
+            <div class="flex items-center gap-2 bg-surface-card/10 backdrop-blur-sm px-3.5 py-2 rounded-lg">
+              <span class="material-symbols-outlined text-accent-gold text-[20px]">verified</span>
+              <span class="font-label-sm text-label-sm text-surface-bright font-semibold">Registered Charity No. 1190740</span>
+            </div>
+            <div class="flex items-center gap-2 bg-surface-card/10 backdrop-blur-sm px-3.5 py-2 rounded-lg">
+              <span class="material-symbols-outlined text-secondary-container text-[20px]">volunteer_activism</span>
+              <span class="font-label-sm text-label-sm text-surface-bright font-semibold">Direct Grant &amp; Project Support</span>
+            </div>
+            <div class="flex items-center gap-2 bg-surface-card/10 backdrop-blur-sm px-3.5 py-2 rounded-lg">
+              <span class="material-symbols-outlined text-accent-gold text-[20px]">rule</span>
+              <span class="font-label-sm text-label-sm text-surface-bright font-semibold">Verified Application Guidance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Document Card Section (React Island) -->
+    <section class="w-full py-space-xl bg-surface-canvas">
+      <div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin">
+        <div class="flex items-center gap-3 mb-space-md">
+          <span class="w-1.5 h-6 bg-secondary rounded-full"></span>
+          <span class="font-label-lg text-label-lg font-bold text-secondary uppercase tracking-wider">Available Documents</span>
+        </div>
+        <ResourcesManager client:load />
+      </div>
+    </section>
+
+    <!-- How to Apply in 4 Simple Steps -->
+    <section class="w-full py-space-xl lg:py-space-2xl bg-surface-canvas">
+      <div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin">
+        <div class="text-center max-w-2xl mx-auto mb-space-xl space-y-2">
+          <span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Step-by-Step Pathway</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary font-bold">
+            How to Apply in 4 Simple Steps
+          </h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Follow these structured stages to submit your community proposal for review by the RISE Foundation committee.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          <div class="bg-surface-card rounded-xl p-6 shadow-sm flex flex-col items-start hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-lg bg-teal-light text-secondary flex items-center justify-center font-bold text-headline-sm mb-4">
+              <span class="material-symbols-outlined">download</span>
+            </div>
+            <span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1">Step 01</span>
+            <h3 class="font-title-lg text-title-lg font-bold text-primary mb-2">Download Form</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Download the official application form directly from this resources page onto your desktop or workstation.
+            </p>
+          </div>
+
+          <div class="bg-surface-card rounded-xl p-6 shadow-sm flex flex-col items-start hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-lg bg-surface-container-high text-primary-container flex items-center justify-center font-bold text-headline-sm mb-4">
+              <span class="material-symbols-outlined">edit_note</span>
+            </div>
+            <span class="font-label-sm text-label-sm font-bold text-brand-navy-soft uppercase tracking-wider mb-1">Step 02</span>
+            <h3 class="font-title-lg text-title-lg font-bold text-primary mb-2">Complete Sections</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Fill out all three sections thoroughly with your project scope, targeted beneficiaries, and itemised expenditure.
+            </p>
+          </div>
+
+          <div class="bg-surface-card rounded-xl p-6 shadow-sm flex flex-col items-start hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-lg bg-gold-light text-primary flex items-center justify-center font-bold text-headline-sm mb-4">
+              <span class="material-symbols-outlined">layers</span>
+            </div>
+            <span class="font-label-sm text-label-sm font-bold text-accent-gold uppercase tracking-wider mb-1">Step 03</span>
+            <h3 class="font-title-lg text-title-lg font-bold text-primary mb-2">Compile as PDF</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Ensure all four completed pages and supporting trustee signatures are saved as a clear, single scanned PDF document.
+            </p>
+          </div>
+
+          <div class="bg-surface-card rounded-xl p-6 shadow-sm flex flex-col items-start hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-lg bg-green-light text-secondary flex items-center justify-center font-bold text-headline-sm mb-4">
+              <span class="material-symbols-outlined">outgoing_mail</span>
+            </div>
+            <span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1">Step 04</span>
+            <h3 class="font-title-lg text-title-lg font-bold text-primary mb-2">Submit Application</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Email your complete PDF package to <strong class="text-primary font-semibold">info@risefoundationuk.com</strong> referencing your project title in the subject line.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
