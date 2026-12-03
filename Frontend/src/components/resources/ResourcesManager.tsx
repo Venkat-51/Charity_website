@@ -234,14 +234,14 @@ export default function ResourcesManager() {
               </div>
             </div>
 
-            <div className="p-4 bg-surface-card flex items-center justify-between shadow-inner">
+            <div className="p-4 bg-surface-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-inner">
               <span className="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-[18px] text-secondary">
                   verified
                 </span>
                 Official 2026 Grant Application
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setPreviewOpen(false)}

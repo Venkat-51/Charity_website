@@ -38,29 +38,26 @@ export default function ContactForm() {
 
       <form className="flex flex-col gap-space-md" onSubmit={handleSubmit}>
         <div>
-          <label className="block font-label-lg text-label-lg text-brand-navy-dark mb-2">
+          <label
+            className="block font-label-lg text-label-lg text-brand-navy-dark mb-1.5"
+            htmlFor="enquiryTopic"
+          >
             Enquiry Topic <span className="text-error">*</span>
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {TOPICS.map((topic) => {
-              const isActive = selectedTopic === topic;
-              return (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`text-left px-3 py-2.5 rounded-lg text-label-sm font-label-sm transition-all ${
-                    isActive
-                      ? 'bg-primary text-white'
-                      : 'bg-surface hover:bg-surface-container text-on-surface-variant'
-                  }`}
-                >
-                  {topic}
-                </button>
-              );
-            })}
-          </div>
-          <input type="hidden" name="enquiry_topic" value={selectedTopic} />
+          <select
+            id="enquiryTopic"
+            name="enquiry_topic"
+            required
+            value={selectedTopic}
+            onChange={(e) => setSelectedTopic(e.target.value)}
+            className="w-full bg-surface-canvas rounded-lg px-3.5 py-2.5 font-body-md text-body-md text-brand-navy-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-secondary transition-all"
+          >
+            {TOPICS.map((topic) => (
+              <option key={topic} value={topic}>
+                {topic}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">

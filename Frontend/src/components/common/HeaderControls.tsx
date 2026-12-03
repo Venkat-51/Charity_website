@@ -71,7 +71,7 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[116px] z-40 bg-white border-b border-slate-200 px-6 py-5 shadow-lg">
+        <div className="lg:hidden absolute inset-x-0 top-full z-40 bg-white border-b border-slate-200 px-4 sm:px-6 py-4 shadow-xl max-h-[calc(100vh-100px)] overflow-y-auto">
           <nav className="flex flex-col gap-2 text-sm font-medium text-slate-700">
             {NAV_LINKS.map((link) => {
               const isActive =

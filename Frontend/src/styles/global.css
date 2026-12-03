@@ -11,6 +11,7 @@
 
   body {
     overscroll-behavior: none;
+    overflow-x: clip;
   }
 
   main > :first-child {

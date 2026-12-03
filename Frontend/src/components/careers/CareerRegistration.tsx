@@ -16,14 +16,14 @@ export default function CareerRegistration() {
     <div className="bg-surface-canvas rounded-2xl p-space-lg lg:p-space-xl shadow-md border border-border-subtle">
       {/* Interactive Segmented Toggle */}
       <div className="flex items-center justify-center mb-space-lg">
-        <div className="inline-flex p-1 bg-surface-card rounded-xl shadow-sm border border-border-subtle">
+        <div className="flex flex-col sm:flex-row w-full sm:w-auto p-1 bg-surface-card rounded-xl shadow-sm border border-border-subtle gap-1 sm:gap-0">
           <button
             type="button"
             onClick={() => {
               setActiveTab('student');
               setSubmitted(false);
             }}
-            className={`px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-semibold transition-all flex items-center gap-2 ${
+            className={`w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 rounded-lg font-label-lg text-xs sm:text-label-lg font-semibold transition-all flex items-center gap-2 ${
               activeTab === 'student'
                 ? 'bg-secondary text-white shadow-sm'
                 : 'text-on-surface-variant hover:text-brand-navy-dark'
@@ -38,7 +38,7 @@ export default function CareerRegistration() {
               setActiveTab('volunteer');
               setSubmitted(false);
             }}
-            className={`px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-semibold transition-all flex items-center gap-2 ${
+            className={`w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 rounded-lg font-label-lg text-xs sm:text-label-lg font-semibold transition-all flex items-center gap-2 ${
               activeTab === 'volunteer'
                 ? 'bg-primary text-white shadow-sm'
                 : 'text-on-surface-variant hover:text-brand-navy-dark'

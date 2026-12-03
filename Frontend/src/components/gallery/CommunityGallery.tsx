@@ -45,7 +45,7 @@ export default function CommunityGallery() {
   return (
     <>
       {/* Sticky Interactive Controls Section */}
-      <section className="sticky top-[116px] z-30 bg-surface-card/90 backdrop-blur-md py-4 border-b border-border-subtle">
+      <section className="sticky top-[96px] sm:top-[112px] z-30 bg-surface-card/95 backdrop-blur-md py-3 sm:py-4 border-b border-border-subtle">
         <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
             {GALLERY_FILTERS.map((btn) => {
@@ -147,9 +147,9 @@ export default function CommunityGallery() {
                       GALLERY_PHOTOS.length
                   )
                 }
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition-all"
+                className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition-all"
               >
-                <span className="material-symbols-outlined text-[24px]">
+                <span className="material-symbols-outlined text-[22px] sm:text-[24px]">
                   chevron_left
                 </span>
               </button>
@@ -159,9 +159,9 @@ export default function CommunityGallery() {
                 onClick={() =>
                   setLightboxIdx((lightboxIdx + 1) % GALLERY_PHOTOS.length)
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition-all"
+                className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition-all"
               >
-                <span className="material-symbols-outlined text-[24px]">
+                <span className="material-symbols-outlined text-[22px] sm:text-[24px]">
                   chevron_right
                 </span>
               </button>
