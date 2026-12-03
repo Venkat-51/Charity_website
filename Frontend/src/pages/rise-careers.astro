@@ -3,8 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CareerRegistration from '../components/careers/CareerRegistration';
 import CareersFaq from '../components/careers/CareersFaq';
 import {
-  FEATURED_FIELDS,
-  IMPORTANT_INFO,
   WHAT_TO_EXPECT,
   WHO_SHOULD_ATTEND,
 } from '../data/careers';
@@ -77,7 +75,7 @@ import {
                 <img
                   class="w-full h-full object-cover"
                   alt="RISE Foundation Career Guidance Workshop in Leicestershire."
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiqFMZkGI94SRPiV3DuL_8me8-OscO40iB_RVLYZntj9U9QekfRFocDrN3bq7Ke5AJhRFKuKXCNYQjgINFiFwcJOzaQP3Sl3YJHSMSDy5uCXbadoo2StIYhZWVmiNmixFOMlAeuzn3z5Cyi1c80JvO0EZZS9R_bbQEoRBNgoq1HdjBYZwObkvD251cv_RiVTzvnfBPjfjnGLDxZpm15oD0PEcNr3Ok_H8XDYP-AF7r"
+                  src="https://risefoundationuk.com/wp-content/uploads/2025/02/12.jpg"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/80 via-transparent to-transparent flex items-end p-5">
                   <div class="text-white">
@@ -108,7 +106,7 @@ import {
               <img
                 class="w-full h-full object-cover"
                 alt="RISE Foundation community career seminar inside a spacious British hall."
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuJn1Ig4dT5JChhmgaDt_nT0i8uhj20z_lsv_CZ3BMvZQwhOz9_msoHkslmmWUobw1zLrYKLjyiLNXiNYmCeXNhwA2wExtqsQBYn8EeIs1Md6f_T2OPL1AuotM_pqXmA5EUhoJqU1-DDed6dwSxu_sfo0-jDtkP5NwUIFlWx6gvu2aSfeTWmg2csP6hiYaI_d7-JLrdx95s09gvq6HcevdT09cXD3ccqecsFTfvic9"
+                src="https://risefoundationuk.com/wp-content/uploads/2025/02/15.jpg"
               />
               <div class="absolute top-4 left-4 bg-brand-navy-dark/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg flex items-center gap-2 font-label-sm text-label-sm">
                 <span class="material-symbols-outlined text-accent-gold text-[16px]">groups</span>
@@ -196,73 +194,6 @@ import {
               </div>
             ))
           }
-        </div>
-      </div>
-    </section>
-
-    <!-- Diverse Fields Explored -->
-    <section class="w-full py-space-2xl bg-surface-card">
-      <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-        <div class="max-w-2xl mb-space-xl">
-          <span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-bold block mb-2">
-            INTERACTIVE STALLS
-          </span>
-          <h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-brand-navy-dark">
-            Fields &amp; Pathways Explored
-          </h2>
-          <p class="font-body-md text-body-md text-on-surface-variant mt-2">
-            Meet practicing professionals across Economics, Medicine, Computer Science, and more in 1-on-1 stall discussions.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
-          {
-            FEATURED_FIELDS.map((field) => (
-              <div class={`${field.cardClass} rounded-xl p-space-lg flex flex-col justify-between shadow-sm`}>
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-4">
-                    <span class={`${field.badgeClass} font-label-sm text-label-sm px-3 py-1 rounded-full font-semibold tracking-wide`}>
-                      {field.badge}
-                    </span>
-                    <div class={`w-9 h-9 rounded-full bg-surface-card flex items-center justify-center ${field.iconClass} shadow-sm`}>
-                      <span class="material-symbols-outlined text-[20px]">{field.icon}</span>
-                    </div>
-                  </div>
-                  <h3 class="font-headline-sm text-headline-sm text-brand-navy-dark mb-2">{field.title}</h3>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{field.description}</p>
-                </div>
-                <div class="pt-4 mt-4 border-t border-black/5 flex items-center justify-between">
-                  <span class="font-label-sm text-label-sm text-brand-navy-dark font-semibold">1-on-1 Stall Discussions</span>
-                  <a class="text-xs font-bold text-secondary hover:underline" href="#register">Register</a>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- Important Information -->
-    <section class="w-full py-space-xl bg-surface-canvas">
-      <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-        <div class="bg-gold-light border border-accent-gold/40 rounded-2xl p-6 sm:p-8">
-          <div class="flex items-center gap-2 mb-5">
-            <span class="material-symbols-outlined text-accent-gold text-[24px]">verified_user</span>
-            <h2 class="font-headline-sm text-headline-sm text-brand-navy-dark font-bold">Important Information</h2>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {
-              IMPORTANT_INFO.map((info) => (
-                <div class="bg-white/90 rounded-xl p-5 border border-amber-200/60 flex items-start gap-3">
-                  <span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">{info.icon}</span>
-                  <div>
-                    <h3 class="font-title-lg text-base font-bold text-brand-navy-dark">{info.title}</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">{info.description}</p>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
         </div>
       </div>
     </section>
