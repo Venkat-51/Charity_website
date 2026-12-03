@@ -21,9 +21,6 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
             class="h-7 w-auto object-contain"
           />
         </a>
-        <p class="text-sm text-slate-300 leading-relaxed max-w-md">
-          Empowering Leicestershire communities through healthcare mentorship, youth development, and civic service. Working across generations to cultivate sustainable community growth.
-        </p>
         <div class="inline-flex items-center gap-2 text-accent-gold text-xs font-semibold">
           <span class="material-symbols-outlined text-[18px]">verified</span>
           <span>Registered Charity No. {SITE_INFO.charityNumber} in England &amp; Wales</span>
@@ -67,9 +64,6 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
 
       <div class="lg:col-span-3 flex flex-col gap-3">
         <h4 class="text-sm text-white font-bold tracking-tight">Contact &amp; Support</h4>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Get in touch with our Leicestershire team for enquiries and programme assistance.
-        </p>
         <div class="flex flex-col gap-2.5 mt-1 text-xs text-slate-300">
           <a class="hover:text-white transition-colors flex items-center gap-2" href={SITE_INFO.phoneHref}>
             <span class="material-symbols-outlined text-[16px] text-accent-gold">call</span>
@@ -89,7 +83,7 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
 
     <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <p class="text-center md:text-left">
-        © 2026 {SITE_INFO.name}. Registered Charity No. {SITE_INFO.charityNumber}. Official Motto: {SITE_INFO.motto}
+        © 2026 {SITE_INFO.name}. {SITE_INFO.motto}. Registered Charity No. {SITE_INFO.charityNumber}.
       </p>
       <div class="flex flex-wrap justify-center items-center gap-4">
         <a class="hover:text-white transition-colors" href="/contact">Privacy Policy</a>
