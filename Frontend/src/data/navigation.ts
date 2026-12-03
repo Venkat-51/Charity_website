@@ -26,6 +26,7 @@ export const SITE_INFO = {
   emailHref: 'mailto:info@risefoundationuk.com',
   donateUrl: 'https://www.paypal.com/donate/?hosted_button_id=SY9527V3F76EA',
   logo: '/Rise-Foundation.png',
+  footerLogo: '/Rise-Foundation-footer.png',
 };
 
 export interface SearchItem {

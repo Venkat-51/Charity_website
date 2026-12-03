@@ -5,13 +5,13 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
 <footer class="w-full bg-brand-navy-dark text-slate-300 border-t border-slate-800 mt-auto">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-8 mb-10">
-      <div class="sm:col-span-2 md:col-span-3 lg:col-span-5 flex flex-col gap-4">
+      <div class="sm:col-span-2 md:col-span-3 lg:col-span-4 flex flex-col gap-4">
         <a
-          class="inline-flex items-center bg-white px-4 py-2.5 rounded-xl border border-white/20 shadow-sm self-start hover:opacity-95 transition-opacity"
+          class="inline-flex items-center self-start hover:opacity-90 transition-opacity"
           href="/"
         >
           <img
-            src={SITE_INFO.logo}
+            src={SITE_INFO.footerLogo}
             alt="RISE Foundation Leicestershire - Sharing is Caring"
             class="h-14 sm:h-16 w-auto object-contain"
           />
@@ -21,19 +21,35 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
         </p>
       </div>
 
-      <div class="lg:col-span-2 flex flex-col gap-3">
-        <h4 class="text-sm text-white font-bold tracking-tight">Quick Links</h4>
-        <ul class="flex flex-col gap-2 text-sm text-slate-400">
-          {
-            NAV_LINKS.map((link) => (
-              <li>
-                <a class="hover:text-accent-gold transition-colors" href={link.href}>
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+      <div class="lg:col-span-3 grid grid-cols-2 gap-x-6 gap-y-6">
+        <div class="flex flex-col gap-3">
+          <h4 class="text-sm text-white font-bold tracking-tight">Quick Links</h4>
+          <ul class="flex flex-col gap-2 text-sm text-slate-400">
+            {
+              NAV_LINKS.slice(0, Math.ceil(NAV_LINKS.length / 2)).map((link) => (
+                <li>
+                  <a class="hover:text-accent-gold transition-colors" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h4 class="text-sm text-white font-bold tracking-tight">Explore</h4>
+          <ul class="flex flex-col gap-2 text-sm text-slate-400">
+            {
+              NAV_LINKS.slice(Math.ceil(NAV_LINKS.length / 2)).map((link) => (
+                <li>
+                  <a class="hover:text-accent-gold transition-colors" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
 
       <div class="lg:col-span-2 flex flex-col gap-3">

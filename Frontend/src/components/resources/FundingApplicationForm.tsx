@@ -512,7 +512,7 @@ export default function FundingApplicationForm() {
                   id="telephone"
                   type="tel"
                   required
-                  placeholder="e.g. +44 116 000 0000 or +91 98000 00000"
+                  placeholder="e.g. +44 116 000 0000"
                   value={formData.telephone}
                   onChange={(e) => updateField('telephone', e.target.value)}
                   className={inputClass}
