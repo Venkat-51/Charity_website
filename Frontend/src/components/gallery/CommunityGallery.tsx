@@ -1,15 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { GALLERY_FILTERS, GALLERY_PHOTOS } from '../../data/gallery';
-
-type GalleryFilterKey = (typeof GALLERY_FILTERS)[number]['key'];
+import { GALLERY_PHOTOS } from '../../data/gallery';
 
 export default function CommunityGallery() {
-  const [activeFilter, setActiveFilter] = useState<GalleryFilterKey>('all');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
-  const visiblePhotos = GALLERY_PHOTOS.filter((photo) =>
-    activeFilter === 'all' ? true : photo.categories.includes(activeFilter)
-  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -44,43 +37,11 @@ export default function CommunityGallery() {
 
   return (
     <>
-      {/* Sticky Interactive Controls Section */}
-      <section className="sticky top-[96px] sm:top-[112px] z-30 bg-surface-card/95 backdrop-blur-md py-3 sm:py-4 border-b border-border-subtle">
-        <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-            {GALLERY_FILTERS.map((btn) => {
-              const isActive = activeFilter === btn.key;
-              return (
-                <button
-                  key={btn.key}
-                  type="button"
-                  onClick={() => setActiveFilter(btn.key)}
-                  className={`px-4 py-2 rounded-full font-label-sm text-label-sm transition-all whitespace-nowrap ${
-                    isActive
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
-                  }`}
-                >
-                  {btn.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 text-on-surface-variant font-label-sm text-label-sm">
-            <span className="flex items-center gap-1.5 bg-surface-container px-3 py-1 rounded-full text-secondary font-semibold">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-              Showing {visiblePhotos.length} of {GALLERY_PHOTOS.length} Photographs
-            </span>
-          </div>
-        </div>
-      </section>
-
       {/* Main Responsive Gallery Grid */}
       <section className="w-full py-space-xl">
         <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visiblePhotos.map((photo) => (
+            {GALLERY_PHOTOS.map((photo) => (
               <article
                 key={photo.id}
                 onClick={() => setLightboxIdx(photo.id)}

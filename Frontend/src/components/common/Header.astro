@@ -37,18 +37,13 @@ const { currentPath = '/' } = Astro.props;
   </div>
 
   <!-- Main Navigation Bar -->
-  <div class="h-16 sm:h-20 bg-white/95 border-b border-slate-200/80">
+  <div class="h-20 sm:h-24 bg-white/95 border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-2 xl:gap-4">
-      <a class="flex items-center gap-2 sm:gap-3 shrink-0 group" href="/" aria-label="RISE Foundation Home">
+      <a class="flex items-center shrink-0 group" href="/" aria-label="RISE Foundation Home">
         <img
-          src={SITE_INFO.emblemLogo}
-          alt="RISE Foundation Tree Emblem"
-          class="h-9 sm:h-11 w-auto object-contain shrink-0"
-        />
-        <img
-          src={SITE_INFO.wordmarkLogo}
+          src={SITE_INFO.logo}
           alt="RISE Foundation Leicestershire - Sharing is Caring"
-          class="h-6 sm:h-8 w-auto object-contain shrink-0"
+          class="h-14 sm:h-16 w-auto object-contain shrink-0"
         />
       </a>
 

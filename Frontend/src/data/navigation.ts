@@ -8,7 +8,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/', key: 'home' },
   { label: 'About Us', href: '/about-us', key: 'about-us' },
   { label: 'Committee', href: '/committee', key: 'committee' },
-  { label: 'Programmes', href: '/programmes', key: 'programmes' },
+  { label: 'MMI', href: '/MMI', key: 'MMI' },
   { label: 'Rise Careers', href: '/rise-careers', key: 'rise-careers' },
   { label: 'Resources', href: '/resources', key: 'resources' },
   { label: 'Gallery', href: '/gallery', key: 'gallery' },
@@ -25,9 +25,7 @@ export const SITE_INFO = {
   email: 'info@risefoundationuk.com',
   emailHref: 'mailto:info@risefoundationuk.com',
   donateUrl: 'https://www.paypal.com/donate/?hosted_button_id=SY9527V3F76EA',
-  emblemLogo: '/tree.png',
-  wordmarkLogo: '/logo.jpeg',
-  footerEmblemLogo: '/tree.png',
+  logo: '/Rise-Foundation.png',
 };
 
 export interface SearchItem {
@@ -40,7 +38,7 @@ export interface SearchItem {
 export const SEARCH_INDEX: SearchItem[] = [
   {
     title: 'Home — RISE Foundation UK',
-    description: 'Overview of our Leicestershire community programmes, MMI 2026 announcement, impact, and ways to get involved.',
+    description: 'Overview of our Leicestershire community MMI, MMI 2026 announcement, impact, and ways to get involved.',
     href: '/',
     category: 'Page',
   },
@@ -59,7 +57,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     title: 'Medical School MMI Practice Day 2026',
     description: 'Saturday 14th November 2026 at The Kube, Leicester Racecourse. Morning & Afternoon 10+ station mock circuits.',
-    href: '/programmes',
+    href: '/MMI',
     category: 'Programme',
   },
   {
@@ -88,7 +86,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   },
   {
     title: 'Donate to RISE Foundation UK',
-    description: 'Support our 100% volunteer-run Leicestershire programmes via PayPal, Card, or Gift Aid.',
+    description: 'Support our 100% volunteer-run Leicestershire MMI via PayPal, Card, or Gift Aid.',
     href: '/donate',
     category: 'Donate',
   },

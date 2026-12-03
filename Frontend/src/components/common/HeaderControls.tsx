@@ -83,11 +83,10 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
                   key={link.key}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`py-2 px-3 rounded-lg transition-colors ${
-                    isActive
+                  className={`py-2 px-3 rounded-lg transition-colors ${isActive
                       ? 'bg-emerald-50 text-emerald-700 font-bold'
                       : 'hover:bg-slate-50 hover:text-emerald-600'
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </a>
@@ -125,7 +124,7 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search programmes, MMI 2026, committee, resources..."
+                placeholder="Search MMI, MMI 2026, committee, resources..."
                 className="w-full text-sm text-brand-navy-dark placeholder:text-slate-400 focus:outline-none"
               />
               <button

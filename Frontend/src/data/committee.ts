@@ -78,7 +78,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
     modalAvatar:
       'https://risefoundationuk.com/wp-content/uploads/2021/12/gamma-manohara-prasad-300x300.jpg',
     summary:
-      'Provides robust fiscal stewardship, supervising charity budgeting, statutory audits, fund allocation, and transparent 100% donation distribution to frontline programmes.',
+      'Provides robust fiscal stewardship, supervising charity budgeting, statutory audits, fund allocation, and transparent 100% donation distribution to frontline MMI.',
     bio: [
       'Gamma Manohara Prasad acts as Honorary Treasurer of RISE Foundation UK. He brings deep commercial acumen and financial discipline, guaranteeing our strict 100% voluntary expenditure model where donations directly fuel grassroots initiatives without administrative overhead.',
     ],
@@ -95,7 +95,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
     modalAvatar:
       'https://risefoundationuk.com/wp-content/uploads/2021/12/premkumar-sundaram-300x300.jpg',
     summary:
-      "Brings extensive clinical experience and healthcare insight, guiding RISE's clinical workshops, community medical events, and young scholar bursary programmes.",
+      "Brings extensive clinical experience and healthcare insight, guiding RISE's clinical workshops, community medical events, and young scholar bursary MMI.",
     bio: [
       'Dr Premkumar Sundaram is a Trustee of RISE Foundation. With senior NHS medical experience, Dr Sundaram provides clinical stewardship to community wellness screening sessions and supports medical school admissions masterclasses for underrepresented students.',
     ],
@@ -129,7 +129,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
     modalAvatar:
       'https://risefoundationuk.com/wp-content/uploads/2021/12/balamurugan-nambi-300x300.jpg',
     summary:
-      "NHS clinical practitioner contributing to RISE's medical screening programmes, cardiovascular health literacy drives, and public wellbeing workshops.",
+      "NHS clinical practitioner contributing to RISE's medical screening MMI, cardiovascular health literacy drives, and public wellbeing workshops.",
     bio: [
       'Dr Balamurugan Nambi is an active medical practitioner and Trustee. He directs preventive health literacy modules and plays an integral role in structuring academic career guidance workshops for young people in the Midlands.',
     ],
@@ -163,7 +163,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
     modalAvatar:
       'https://risefoundationuk.com/wp-content/uploads/2021/12/thiagarajan-sridhar.jpg',
     summary:
-      'Supports charitable governance and health wellness programmes, championing preventative public health workshops and student clinical shadowing opportunities.',
+      'Supports charitable governance and health wellness MMI, championing preventative public health workshops and student clinical shadowing opportunities.',
     bio: [
       'Dr Thiagarajan Sridhar serves as Trustee for RISE Foundation, contributing clinical oversight, ethical compliance, and supporting Leicester community health camps that screen for early diabetes and cardiovascular risks.',
     ],

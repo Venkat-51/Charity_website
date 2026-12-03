@@ -7,24 +7,18 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-8 mb-10">
       <div class="sm:col-span-2 md:col-span-3 lg:col-span-5 flex flex-col gap-4">
         <a
-          class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-white/20 shadow-sm self-start hover:opacity-95 transition-opacity"
+          class="inline-flex items-center bg-white px-4 py-2.5 rounded-xl border border-white/20 shadow-sm self-start hover:opacity-95 transition-opacity"
           href="/"
         >
           <img
-            src={SITE_INFO.footerEmblemLogo}
-            alt="RISE Foundation Tree Emblem"
-            class="h-9 w-auto object-contain"
-          />
-          <img
-            src={SITE_INFO.wordmarkLogo}
+            src={SITE_INFO.logo}
             alt="RISE Foundation Leicestershire - Sharing is Caring"
-            class="h-7 w-auto object-contain"
+            class="h-14 sm:h-16 w-auto object-contain"
           />
         </a>
-        <div class="inline-flex items-center gap-2 text-accent-gold text-xs font-semibold">
-          <span class="material-symbols-outlined text-[18px]">verified</span>
-          <span>Registered Charity No. {SITE_INFO.charityNumber} in England &amp; Wales</span>
-        </div>
+        <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
+          Empowering Leicestershire communities through education, health awareness, and wellbeing.
+        </p>
       </div>
 
       <div class="lg:col-span-2 flex flex-col gap-3">
@@ -54,7 +48,7 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
             </a>
           </li>
           <li>
-            <a class="hover:text-accent-gold transition-colors" href="/programmes">MMI Practice Day</a>
+            <a class="hover:text-accent-gold transition-colors" href="/MMI">MMI Practice Day</a>
           </li>
           <li>
             <a class="hover:text-accent-gold transition-colors" href="/rise-careers">Career Mentorship</a>
@@ -83,7 +77,7 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
 
     <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <p class="text-center md:text-left">
-        © 2026 {SITE_INFO.name}. {SITE_INFO.motto}. Registered Charity No. {SITE_INFO.charityNumber}.
+        © 2026 {SITE_INFO.name}. {SITE_INFO.motto}.
       </p>
       <div class="flex flex-wrap justify-center items-center gap-4">
         <a class="hover:text-white transition-colors" href="/contact">Privacy Policy</a>
