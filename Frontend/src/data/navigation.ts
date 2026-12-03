@@ -25,12 +25,9 @@ export const SITE_INFO = {
   email: 'info@risefoundationuk.com',
   emailHref: 'mailto:info@risefoundationuk.com',
   donateUrl: 'https://www.paypal.com/donate/?hosted_button_id=SY9527V3F76EA',
-  emblemLogo:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAOuHARDsJm14ZAHcijGKaQ9qjaLjAMoTz0SFFkuYID2QJfVrk7coeiLDpLbPKgl5sqLZbBlgeShj8rRXNeTDadhlBaTfZmt58Sp9wmkoyC-EMB79NSKnzGK4uIzeiHjQVsj45nLEtTQrLsY3JK_hxbxxb5djMBTVNZTTuWAKJVQ8tNxplWI94lxCrVlOFYK92N3k0udTMtkmvRSVNYgFZxidxHnvq-VIx9x25mFy-NM6xMktuZtSRYew',
-  wordmarkLogo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDIHGq_6qgKU5OusSFO5htmhF8K6xTSQ55sFQ8bRK5CRQ88A-cV6KO66UGroIYrxZxsvPVNg7E1U4jIhDSyq93ZKziJCjyQi-jiyfePaefco68_k6VKmQJiLStU7v2Y7fmapRFlCzhRd8uev5iO4_5Fi-VQvnl1GIL60T-UIvzlTzf3W9BEM0weB8IO-bMyx1wfwigIgiqPnetL6hoLBVDJONAFoRWuAJGafikHmw1Q9Q',
-  footerEmblemLogo:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDbp9O0xISp8c0WezTOkqbvd-v7UzhCxxMqMWeu1pvMDpcYt0oSbWD1tzoqE1ByWrjuJ9aG7AgavO5hieu6dCktjk2PRfydy8qh1I3Mi9N2uBFnFMyv5cqA37mc-1ynUM6zdDXryRdUMBvnI4DB6-yKUKNuosLrYo-t--06cDsVjvVs9glJDunPbaQlbAYjBxSNZsFDuc5ylpHHWtGhdEcqEEbosRc_2YQWqsjVcp_IKmfx5gbk6qBBMA',
+  emblemLogo: '/tree.png',
+  wordmarkLogo: '/logo.jpeg',
+  footerEmblemLogo: '/tree.png',
 };
 
 export interface SearchItem {
