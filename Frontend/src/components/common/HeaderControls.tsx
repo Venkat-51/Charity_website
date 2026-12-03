@@ -50,9 +50,7 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
 
         <a
           className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#e8971f] hover:bg-[#d48515] text-white font-bold text-xs xl:text-sm whitespace-nowrap shadow-sm transition-all active:scale-95"
-          href={SITE_INFO.donateUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/donate"
         >
           <span className="material-symbols-outlined text-[18px]">favorite</span>
           <span>Donate Now</span>
@@ -96,9 +94,8 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
               );
             })}
             <a
-              href={SITE_INFO.donateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/donate"
+              onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 bg-[#e8971f] hover:bg-[#d48515] text-white font-bold px-4 py-2.5 rounded-lg shadow-sm"
             >
               <span className="material-symbols-outlined text-[18px]">favorite</span>

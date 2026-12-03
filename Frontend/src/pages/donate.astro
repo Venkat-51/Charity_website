@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DonationWidget from '../components/donate/DonationWidget';
+import { SITE_INFO } from '../data/navigation';
+---
+
+<BaseLayout
+  title="Donate | RISE Foundation UK (Charity No. 1190740)"
+  description="Support RISE Foundation UK (Registered Charity 1190740) in Leicestershire. 100% volunteer-driven with zero administrative overhead."
+>
+  <div class="flex flex-col w-full">
+    <!-- Top Decorative Micro-Accent -->
+    <div class="w-full bg-gradient-to-r from-primary via-secondary to-accent-gold h-1"></div>
+
+    <!-- Hero Banner -->
+    <section class="w-full bg-gradient-to-br from-brand-navy-dark via-primary-container to-primary text-on-primary py-10 lg:py-14 relative overflow-hidden">
+      <div class="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-accent-gold text-xs font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[15px]">verified</span>
+            <span>Registered Charity No. {SITE_INFO.charityNumber} • Sharing is Caring</span>
+          </div>
+          <h1 class="font-display-hero text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Every Pound Fuels Direct Community Impact
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            RISE Foundation UK operates on a strict 100% voluntary model in Leicestershire. With zero executive salaries or administrative deductions, your generosity goes directly to student mentorship, preventative health screenings, and local hardship relief.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Donation Hub -->
+    <section class="w-full py-10 lg:py-14 bg-surface-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Interactive Donation Widget (7 cols) -->
+          <div class="lg:col-span-7">
+            <DonationWidget client:load />
+          </div>
+
+          <!-- Right: Trust, Where Funds Go & Alternative Giving (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm border border-border-subtle space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-light text-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">pie_chart</span>
+                </div>
+                <div>
+                  <h3 class="font-title-lg text-lg font-bold text-brand-navy-dark">
+                    Where Your Donation Goes
+                  </h3>
+                  <p class="text-xs text-on-surface-variant">100% allocated to frontline programmes</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-xs text-on-surface-variant">
+                <div class="p-3.5 rounded-xl bg-surface flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">school</span>
+                  <div>
+                    <strong class="text-brand-navy-dark block text-sm">Education &amp; Youth Mentorship</strong>
+                    <span>Subsidising MMI Practice Day places, revision booklets, and free 1-on-1 career clinics.</span>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">medical_services</span>
+                  <div>
+                    <strong class="text-brand-navy-dark block text-sm">Health &amp; Wellbeing Seminars</strong>
+                    <span>Providing blood pressure, glucose, and cardiovascular screening kits for community clinics.</span>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">handshake</span>
+                  <div>
+                    <strong class="text-brand-navy-dark block text-sm">Civic Cohesion &amp; Relief</strong>
+                    <span>Winter Warmth packs, food pantry drives, and emergency humanitarian support.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm border border-border-subtle space-y-4">
+              <h3 class="font-title-lg text-lg font-bold text-brand-navy-dark">
+                Other Ways to Support RISE
+              </h3>
+              <p class="text-xs text-on-surface-variant leading-relaxed">
+                Prefer a direct bank transfer, standing order, corporate sponsorship, or fundraising pack? Reach out to our Treasury &amp; Coordination team directly:
+              </p>
+              <div class="flex flex-col gap-2.5 text-xs">
+                <a
+                  href={SITE_INFO.emailHref}
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-surface hover:bg-teal-light text-brand-navy-dark font-semibold transition-colors"
+                >
+                  <span class="material-symbols-outlined text-secondary text-[18px]">mail</span>
+                  <span>{SITE_INFO.email}</span>
+                </a>
+                <a
+                  href={SITE_INFO.phoneHref}
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-surface hover:bg-teal-light text-brand-navy-dark font-semibold transition-colors"
+                >
+                  <span class="material-symbols-outlined text-accent-gold text-[18px]">call</span>
+                  <span>Helpline: {SITE_INFO.phone}</span>
+                </a>
+              </div>
+              <div class="pt-2 border-t border-border-subtle flex items-center justify-between text-xs">
+                <span class="text-on-surface-variant">Want to volunteer instead?</span>
+                <a href="/contact" class="font-bold text-secondary hover:underline flex items-center gap-1">
+                  <span>Contact Us</span>
+                  <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

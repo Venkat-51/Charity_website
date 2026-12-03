@@ -86,4 +86,10 @@ export const SEARCH_INDEX: SearchItem[] = [
     href: '/contact',
     category: 'Support',
   },
+  {
+    title: 'Donate to RISE Foundation UK',
+    description: 'Support our 100% volunteer-run Leicestershire programmes via PayPal, Card, or Gift Aid.',
+    href: '/donate',
+    category: 'Donate',
+  },
 ];

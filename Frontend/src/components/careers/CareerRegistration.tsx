@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
-type RoleTab = 'mentee' | 'mentor';
+type RoleTab = 'student' | 'volunteer';
 
 export default function CareerRegistration() {
-  const [activeTab, setActiveTab] = useState<RoleTab>('mentee');
+  const [activeTab, setActiveTab] = useState<RoleTab>('student');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -20,40 +20,39 @@ export default function CareerRegistration() {
           <button
             type="button"
             onClick={() => {
-              setActiveTab('mentee');
+              setActiveTab('student');
               setSubmitted(false);
             }}
             className={`px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-semibold transition-all flex items-center gap-2 ${
-              activeTab === 'mentee'
+              activeTab === 'student'
                 ? 'bg-secondary text-white shadow-sm'
                 : 'text-on-surface-variant hover:text-brand-navy-dark'
             }`}
           >
             <span className="material-symbols-outlined text-[18px]">school</span>
-            <span>I am a Student / Mentee</span>
+            <span>Student / Parent Registration</span>
           </button>
           <button
             type="button"
             onClick={() => {
-              setActiveTab('mentor');
+              setActiveTab('volunteer');
               setSubmitted(false);
             }}
             className={`px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-semibold transition-all flex items-center gap-2 ${
-              activeTab === 'mentor'
+              activeTab === 'volunteer'
                 ? 'bg-primary text-white shadow-sm'
                 : 'text-on-surface-variant hover:text-brand-navy-dark'
             }`}
           >
             <span className="material-symbols-outlined text-[18px]">
-              workspace_premium
+              storefront
             </span>
-            <span>I want to become a Mentor</span>
+            <span>Volunteer at a Career Stall</span>
           </button>
         </div>
       </div>
 
-      {/* Mentee Form */}
-      {activeTab === 'mentee' ? (
+      {activeTab === 'student' ? (
         <form className="space-y-5" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
             <div>
@@ -61,7 +60,7 @@ export default function CareerRegistration() {
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
                 htmlFor="student-name"
               >
-                Full Name <span className="text-error">*</span>
+                Student Full Name <span className="text-error">*</span>
               </label>
               <input
                 id="student-name"
@@ -74,6 +73,24 @@ export default function CareerRegistration() {
             <div>
               <label
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
+                htmlFor="parent-name"
+              >
+                Accompanying Parent / Guardian Name <span className="text-error">*</span>
+              </label>
+              <input
+                id="parent-name"
+                type="text"
+                required
+                placeholder="Parents/guardians must accompany students"
+                className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+            <div>
+              <label
+                className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
                 htmlFor="student-email"
               >
                 Email Address <span className="text-error">*</span>
@@ -82,13 +99,10 @@ export default function CareerRegistration() {
                 id="student-email"
                 type="email"
                 required
-                placeholder="aaliyah@example.ac.uk"
+                placeholder="name@example.co.uk"
                 className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all"
               />
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
             <div>
               <label
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
@@ -109,43 +123,18 @@ export default function CareerRegistration() {
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
                 htmlFor="student-pathway"
               >
-                Target Pathway <span className="text-error">*</span>
+                Career Stall Interest <span className="text-error">*</span>
               </label>
               <select
                 id="student-pathway"
                 required
                 className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all"
               >
-                <option value="">Select track...</option>
-                <option value="medicine">
-                  Medicine &amp; Healthcare (NHS/Dentistry)
-                </option>
-                <option value="tech">STEM, Tech &amp; Engineering</option>
-                <option value="law">Law, Corporate Finance &amp; Banking</option>
-                <option value="general">
-                  General Apprenticeship &amp; UCAS Guidance
-                </option>
-              </select>
-            </div>
-            <div>
-              <label
-                className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
-                htmlFor="student-stage"
-              >
-                Current Education Stage <span className="text-error">*</span>
-              </label>
-              <select
-                id="student-stage"
-                required
-                className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all"
-              >
-                <option value="">Select stage...</option>
-                <option value="gcse">Year 10-11 (GCSE)</option>
-                <option value="sixth-form">
-                  Year 12-13 (Sixth Form / College)
-                </option>
-                <option value="university">Undergraduate University Student</option>
-                <option value="graduate">Recent Graduate / Career Changer</option>
+                <option value="">Select field of interest...</option>
+                <option value="medicine">Medicine &amp; Healthcare</option>
+                <option value="computer-science">Computer Science &amp; Tech</option>
+                <option value="economics">Economics &amp; Finance</option>
+                <option value="multiple">Exploring Multiple Subjects &amp; Degrees</option>
               </select>
             </div>
           </div>
@@ -155,12 +144,12 @@ export default function CareerRegistration() {
               className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
               htmlFor="student-notes"
             >
-              How can RISE best support you? (Optional)
+              Questions on Subjects, Grades, or University Pathways (Optional)
             </label>
             <textarea
               id="student-notes"
               rows={3}
-              placeholder="Tell us if you need help with UCAT, UCAS personal statement critique, mock interview nerves, finding NHS work experience, etc."
+              placeholder="Share your current school year and any subjects or university courses you would like guidance on..."
               className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all"
             />
           </div>
@@ -168,10 +157,10 @@ export default function CareerRegistration() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
             <div className="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
               <span className="material-symbols-outlined text-secondary text-[18px]">
-                lock
+                supervisor_account
               </span>
               <span>
-                100% confidential • Charity data protection guaranteed
+                Free annual workshop • Parental supervision required
               </span>
             </div>
             <button
@@ -179,12 +168,11 @@ export default function CareerRegistration() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-secondary hover:bg-on-secondary-fixed-variant text-white font-label-lg text-label-lg px-8 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-[20px]">send</span>
-              <span>Submit Career Mentorship Request</span>
+              <span>Register Interest for Workshop</span>
             </button>
           </div>
         </form>
       ) : (
-        /* Mentor Form */
         <form className="space-y-5" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
             <div>
@@ -207,19 +195,19 @@ export default function CareerRegistration() {
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
                 htmlFor="mentor-email"
               >
-                Professional Email Address <span className="text-error">*</span>
+                Email Address <span className="text-error">*</span>
               </label>
               <input
                 id="mentor-email"
                 type="email"
                 required
-                placeholder="rajesh@uhl-tr.nhs.uk"
+                placeholder="name@example.co.uk"
                 className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
             <div>
               <label
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
@@ -240,36 +228,15 @@ export default function CareerRegistration() {
                 className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
                 htmlFor="mentor-profession"
               >
-                Current Role / Discipline <span className="text-error">*</span>
+                Profession / Career Stall Field <span className="text-error">*</span>
               </label>
               <input
                 id="mentor-profession"
                 type="text"
                 required
-                placeholder="e.g. NHS Registrar / Lead Cloud Architect"
+                placeholder="e.g. Medicine, Computer Science, Economics"
                 className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
               />
-            </div>
-            <div>
-              <label
-                className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
-                htmlFor="mentor-capacity"
-              >
-                Mentoring Availability <span className="text-error">*</span>
-              </label>
-              <select
-                id="mentor-capacity"
-                required
-                className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
-              >
-                <option value="">Select availability...</option>
-                <option value="monthly-1hr">1 hour per month (Virtual)</option>
-                <option value="biweekly">2 hours per month (Bi-weekly)</option>
-                <option value="workshop-only">
-                  Workshop / MMI Mock Circuit Days Only
-                </option>
-                <option value="ad-hoc">CV reviews only (Ad-hoc async)</option>
-              </select>
             </div>
           </div>
 
@@ -278,12 +245,12 @@ export default function CareerRegistration() {
               className="block font-label-lg text-label-lg text-brand-navy-dark font-medium mb-1.5"
               htmlFor="mentor-bio"
             >
-              Brief Background &amp; Areas of Expertise
+              Experience &amp; Insights You Can Share
             </label>
             <textarea
               id="mentor-bio"
               rows={3}
-              placeholder="Tell us about your organization, years of experience, and whether you've previously run mock interviews or university admissions prep."
+              placeholder="Tell us about your career background and the university or industry guidance you can offer students at our workshop stalls..."
               className="w-full px-4 py-3 bg-white border border-border-subtle rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
             />
           </div>
@@ -293,9 +260,7 @@ export default function CareerRegistration() {
               <span className="material-symbols-outlined text-primary text-[18px]">
                 verified_user
               </span>
-              <span>
-                All volunteer mentors undergo brief safeguarding verification
-              </span>
+              <span>Volunteer-led workshop sessions in Leicestershire</span>
             </div>
             <button
               type="submit"
@@ -304,13 +269,12 @@ export default function CareerRegistration() {
               <span className="material-symbols-outlined text-[20px]">
                 handshake
               </span>
-              <span>Register as Volunteer Mentor</span>
+              <span>Offer to Host a Stall</span>
             </button>
           </div>
         </form>
       )}
 
-      {/* Feedback Notification Card */}
       {submitted && (
         <div className="mt-6 p-4 rounded-xl bg-teal-light text-secondary flex items-start gap-3">
           <span className="material-symbols-outlined text-[24px] text-secondary shrink-0">
@@ -318,11 +282,10 @@ export default function CareerRegistration() {
           </span>
           <div>
             <div className="font-headline-sm text-[16px] font-bold text-brand-navy-dark">
-              Thank You! Your Submission Has Been Received
+              Thank You! Your Registration Has Been Received
             </div>
             <div className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-              A RISE Careers coordinator will review your profile and reach out
-              within 3 to 5 business days via email/phone.
+              Our RISE Career Guidance team will follow up with upcoming workshop details via email or phone.
             </div>
           </div>
         </div>
@@ -330,9 +293,7 @@ export default function CareerRegistration() {
 
       <div className="mt-space-lg pt-space-md border-t border-border-subtle text-center">
         <p className="font-body-sm text-body-sm text-on-surface-variant">
-          All RISE Foundation UK mentorship programmes are fully free, funded by
-          charitable grants and volunteer clinicians. Registered Charity No.
-          1190740.
+          FREE annual Career Guidance Workshop • RISE Foundation UK (Registered Charity No. 1190740).
         </p>
       </div>
     </div>
