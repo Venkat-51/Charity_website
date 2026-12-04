@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_INFO } from '../data/navigation';
+---
+
+<BaseLayout
+  title="Terms and Conditions | RISE Foundation UK"
+  description="Terms and conditions governing the use of the RISE Foundation UK website and charitable event registrations."
+>
+  <div class="w-full bg-surface-canvas py-12 lg:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-10 space-y-6">
+        <div class="border-b border-slate-200 pb-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-secondary">
+            Legal &amp; Governance
+          </span>
+          <h1 class="font-display-hero text-3xl sm:text-4xl font-extrabold text-brand-navy-dark tracking-tight mt-1">
+            Terms and Conditions
+          </h1>
+          <p class="text-xs text-slate-500 mt-2">
+            {SITE_INFO.name} • Charity No. {SITE_INFO.charityNumber} (England &amp; Wales)
+          </p>
+        </div>
+
+        <div class="space-y-5 text-sm text-on-surface-variant leading-relaxed">
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-brand-navy-dark">1. Acceptance of Terms</h2>
+            <p>
+              By accessing and using this website, you agree to comply with these Terms and Conditions and all applicable laws in England and Wales.
+            </p>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-brand-navy-dark">2. Educational &amp; Event Information</h2>
+            <p>
+              Content provided on this website—including MMI practice resources, career guidance sessions, and community health information—is for general educational and charitable purposes only. While we strive for accuracy, career pathways and institutional requirements evolve, and attendees should always verify official requirements independently.
+            </p>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-brand-navy-dark">3. Event Registrations &amp; Safeguarding</h2>
+            <p>
+              Event places are subject to availability. Where specified (such as youth and career guidance workshops), parents or guardians must accompany students throughout the event.
+            </p>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-brand-navy-dark">4. Donations &amp; Funding Applications</h2>
+            <p>
+              All donations support {SITE_INFO.name}&rsquo;s charitable objectives. Submitting a funding or project proposal application does not guarantee an award; all applications are reviewed by our committee and trustees.
+            </p>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-brand-navy-dark">5. Contact</h2>
+            <p>
+              If you have any questions regarding these terms, please contact{' '}
+              <a class="text-secondary font-semibold hover:underline" href={SITE_INFO.emailHref}>
+                {SITE_INFO.email}
+              </a>.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

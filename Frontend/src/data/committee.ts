@@ -15,7 +15,7 @@ export interface CommitteeMember {
 export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'karunanidhi',
-    name: 'Kaviarasan Karunanidhi',
+    name: 'Mr Kaviarasan Karunanidhi',
     role: 'President, RISE Foundation',
     roleBadge: 'PRESIDENT',
     category: 'executive',
@@ -68,7 +68,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     id: 'prasad',
-    name: 'Gamma Manohara Prasad',
+    name: 'Mr Gamma Manohara Prasad',
     role: 'Treasurer',
     roleBadge: 'TREASURER',
     category: 'executive',
@@ -102,7 +102,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     id: 'seetharaman',
-    name: 'Suresh Seetharaman',
+    name: 'Mr Suresh Seetharaman',
     role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
