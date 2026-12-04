@@ -208,8 +208,15 @@ export interface CommitteeHistoryGroup {
 export const COMMITTEE_HISTORY: CommitteeHistoryGroup[] = [
   {
     label: '2020s',
-    subtitle: '1 President',
+    subtitle: '2 Presidents',
     entries: [
+      {
+        badge: '2020',
+        name: 'Dr. Premkumar Sundaram',
+        designation: 'President • Leicestershire',
+        category: '2020 - 2023',
+        isCurrent: false,
+      },
       {
         badge: '2023',
         name: 'Kaviarasan Karunanidhi',
