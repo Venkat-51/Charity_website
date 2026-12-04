@@ -79,17 +79,38 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
                   ? currentPath === '/'
                   : currentPath.startsWith(link.href);
               return (
-                <a
-                  key={link.key}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-2 px-3 rounded-lg transition-colors ${isActive
-                      ? 'bg-emerald-50 text-emerald-700 font-bold'
-                      : 'hover:bg-slate-50 hover:text-emerald-600'
-                    }`}
-                >
-                  {link.label}
-                </a>
+                <div key={link.key} className="flex flex-col gap-1">
+                  <a
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-2 px-3 rounded-lg transition-colors ${isActive
+                        ? 'bg-emerald-50 text-emerald-700 font-bold'
+                        : 'hover:bg-slate-50 hover:text-emerald-600'
+                      }`}
+                  >
+                    {link.label}
+                  </a>
+                  {link.children && link.children.length > 0 && (
+                    <div className="pl-4 flex flex-col gap-1 border-l-2 border-slate-100 ml-3">
+                      {link.children.map((child) => {
+                        const isChildActive = currentPath.startsWith(child.href);
+                        return (
+                          <a
+                            key={child.key}
+                            href={child.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`py-1.5 px-3 rounded-lg text-xs transition-colors ${isChildActive
+                                ? 'bg-emerald-50 text-emerald-700 font-bold'
+                                : 'text-slate-600 hover:bg-slate-50 hover:text-emerald-600'
+                              }`}
+                          >
+                            {child.label}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
             <a
@@ -124,7 +145,7 @@ export default function HeaderControls({ currentPath }: HeaderControlsProps) {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search MMI, MMI 2026, committee, resources..."
+                placeholder="Search MMI 2026, committee, funding & applications..."
                 className="w-full text-sm text-brand-navy-dark placeholder:text-slate-400 focus:outline-none"
               />
               <button

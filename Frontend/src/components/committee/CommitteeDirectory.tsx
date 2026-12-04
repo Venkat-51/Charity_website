@@ -200,7 +200,7 @@ export default function CommitteeDirectory() {
                 <span className="material-symbols-outlined text-[16px] text-emerald-600">
                   verified
                 </span>
-                RISE Foundation UK • Charity No. 1190740
+                RISE Foundation UK
               </span>
               <button
                 type="button"

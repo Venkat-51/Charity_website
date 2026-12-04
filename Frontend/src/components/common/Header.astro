@@ -53,7 +53,52 @@ const { currentPath = '/' } = Astro.props;
             const isActive =
               link.href === '/'
                 ? currentPath === '/'
-                : currentPath.startsWith(link.href);
+                : currentPath.startsWith(link.href) ||
+                  Boolean(link.children?.some((child) => currentPath.startsWith(child.href)));
+
+            if (link.children && link.children.length > 0) {
+              return (
+                <div class="relative group">
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    class:list={[
+                      'inline-flex items-center gap-0.5 px-1.5 xl:px-2.5 py-2 text-[12.5px] xl:text-[14px] transition-colors whitespace-nowrap',
+                      isActive
+                        ? 'text-secondary font-bold border-b-2 border-secondary rounded-t-lg'
+                        : 'text-slate-600 hover:text-secondary hover:bg-slate-50 rounded-lg',
+                    ]}
+                  >
+                    <span>{link.label}</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:rotate-180">
+                      expand_more
+                    </span>
+                  </a>
+                  <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 z-50 min-w-[180px]">
+                    <div class="bg-white rounded-xl shadow-lg border border-slate-200/90 py-1.5">
+                      {link.children.map((child) => {
+                        const isChildActive = currentPath.startsWith(child.href);
+                        return (
+                          <a
+                            href={child.href}
+                            aria-current={isChildActive ? 'page' : undefined}
+                            class:list={[
+                              'block px-4 py-2 text-sm transition-colors',
+                              isChildActive
+                                ? 'bg-teal-light text-secondary font-bold'
+                                : 'text-slate-700 hover:bg-slate-50 hover:text-secondary font-medium',
+                            ]}
+                          >
+                            {child.label}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
             return (
               <a
                 href={link.href}

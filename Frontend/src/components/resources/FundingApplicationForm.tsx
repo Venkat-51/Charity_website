@@ -7,6 +7,126 @@ interface CostRow {
   costs: string;
 }
 
+interface CountryCurrency {
+  code: string;
+  country: string;
+  currencyCode: string;
+  currencyName: string;
+  symbol: string;
+  rateFromGBP: number;
+  sampleEstimated: string;
+  sampleRequested: string;
+}
+
+const COUNTRY_CURRENCIES: CountryCurrency[] = [
+  {
+    code: 'GB',
+    country: 'United Kingdom',
+    currencyCode: 'GBP',
+    currencyName: 'British Pounds',
+    symbol: '£',
+    rateFromGBP: 1,
+    sampleEstimated: '2,500',
+    sampleRequested: '1,500',
+  },
+  {
+    code: 'US',
+    country: 'United States',
+    currencyCode: 'USD',
+    currencyName: 'US Dollars',
+    symbol: '$',
+    rateFromGBP: 1.27,
+    sampleEstimated: '3,200',
+    sampleRequested: '1,900',
+  },
+  {
+    code: 'EU',
+    country: 'European Union',
+    currencyCode: 'EUR',
+    currencyName: 'Euros',
+    symbol: '€',
+    rateFromGBP: 1.17,
+    sampleEstimated: '2,900',
+    sampleRequested: '1,750',
+  },
+  {
+    code: 'IN',
+    country: 'India',
+    currencyCode: 'INR',
+    currencyName: 'Indian Rupees',
+    symbol: '₹',
+    rateFromGBP: 107,
+    sampleEstimated: '2,50,000',
+    sampleRequested: '1,50,000',
+  },
+  {
+    code: 'AU',
+    country: 'Australia',
+    currencyCode: 'AUD',
+    currencyName: 'Australian Dollars',
+    symbol: 'A$',
+    rateFromGBP: 1.95,
+    sampleEstimated: '4,900',
+    sampleRequested: '2,900',
+  },
+  {
+    code: 'CA',
+    country: 'Canada',
+    currencyCode: 'CAD',
+    currencyName: 'Canadian Dollars',
+    symbol: 'C$',
+    rateFromGBP: 1.78,
+    sampleEstimated: '4,450',
+    sampleRequested: '2,650',
+  },
+];
+
+function detectDefaultCountryCode(): string {
+  if (typeof window === 'undefined') return 'GB';
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    const regionMatch = lang.match(/[-_]([A-Za-z]{2})$/);
+    const region = regionMatch ? regionMatch[1].toUpperCase() : '';
+
+    if (tz.includes('Kolkata') || tz.includes('Calcutta') || region === 'IN') return 'IN';
+    if (tz.startsWith('Australia/') || region === 'AU') return 'AU';
+    if (tz.includes('Toronto') || tz.includes('Vancouver') || tz.includes('Montreal') || tz.includes('Edmonton') || region === 'CA') return 'CA';
+    if (tz === 'Europe/London' || region === 'GB') return 'GB';
+    if (tz.startsWith('America/') || region === 'US') return 'US';
+    if (tz.startsWith('Europe/')) return 'EU';
+  } catch {
+    // Fallback to UK default
+  }
+  return 'GB';
+}
+
+function convertAmountString(
+  raw: string,
+  fromCurrency: CountryCurrency,
+  toCurrency: CountryCurrency
+): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return raw;
+  const cleaned = trimmed.replace(/^(A\$|C\$|£|\$|€|₹)\s*/i, '').replace(/,/g, '');
+  if (!/^\d+(\.\d+)?$/.test(cleaned)) {
+    return trimmed.replace(/^(A\$|C\$|£|\$|€|₹)\s*/i, '');
+  }
+  const numeric = parseFloat(cleaned);
+  if (!Number.isFinite(numeric)) return raw;
+  const inGBP = numeric / fromCurrency.rateFromGBP;
+  const converted = Math.round(inGBP * toCurrency.rateFromGBP);
+  const locale = toCurrency.currencyCode === 'INR' ? 'en-IN' : 'en-GB';
+  return converted.toLocaleString(locale);
+}
+
+function formatWithCurrency(raw: string, currency: CountryCurrency | null): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const stripped = trimmed.replace(/^(A\$|C\$|£|\$|€|₹)\s*/i, '');
+  return currency ? `${currency.symbol}${stripped}` : stripped;
+}
+
 interface FormData {
   // Step 1
   dateOfApplication: string;
@@ -91,10 +211,37 @@ const labelClass = 'block font-label-lg text-sm font-semibold text-brand-navy-da
 
 export default function FundingApplicationForm() {
   const [step, setStep] = useState<number>(1);
+  const [countryCode, setCountryCode] = useState<string>('');
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState<string[]>([]);
   const [showReview, setShowReview] = useState<boolean>(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const selectedCurrency =
+    COUNTRY_CURRENCIES.find((c) => c.code === countryCode) ?? null;
+
+  const handleCountryChange = (nextCode: string) => {
+    if (!nextCode) {
+      setCountryCode('');
+      return;
+    }
+    const nextCurrency = COUNTRY_CURRENCIES.find((c) => c.code === nextCode);
+    if (!nextCurrency || nextCode === countryCode) return;
+    const prevCurrency = selectedCurrency;
+
+    setCountryCode(nextCode);
+    if (!prevCurrency) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      estimatedCosts: convertAmountString(prev.estimatedCosts, prevCurrency, nextCurrency),
+      totalAmountINR: convertAmountString(prev.totalAmountINR, prevCurrency, nextCurrency),
+      costBreakdown: prev.costBreakdown.map((row) => ({
+        ...row,
+        costs: convertAmountString(row.costs, prevCurrency, nextCurrency),
+      })),
+    }));
+  };
 
   // Digital Signature Canvas refs
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -227,7 +374,6 @@ export default function FundingApplicationForm() {
   const validateStep = (targetStep: number): string[] => {
     const errs: string[] = [];
     if (targetStep === 1) {
-      if (!formData.dateOfApplication.trim()) errs.push('Date of Application is required.');
       if (!formData.projectName.trim()) errs.push('Name of the Project is required.');
       if (!formData.organisationName.trim()) errs.push('Name of Organisation is required.');
       if (!formData.projectLead.trim()) errs.push('Project Lead / Coordinator is required.');
@@ -253,6 +399,7 @@ export default function FundingApplicationForm() {
         errs.push('How will the success of the project be measured? is required.');
       }
     } else if (targetStep === 3) {
+      if (!selectedCurrency) errs.push('Country & Currency is required.');
       if (!formData.fundingDetails.trim()) errs.push('Details of funding requested is required.');
       if (!formData.estimatedCosts.trim()) errs.push('Estimated costs of project is required.');
       const hasValidCostRow = formData.costBreakdown.some(
@@ -262,16 +409,14 @@ export default function FundingApplicationForm() {
         errs.push('Please complete at least one row in the Breakdown of costs table.');
       }
       if (!formData.totalAmountINR.trim()) {
-        errs.push('Total amount requested in Indian rupees is required.');
+        errs.push(
+          selectedCurrency
+            ? `Total amount requested in ${selectedCurrency.currencyName} (${selectedCurrency.currencyCode}) is required.`
+            : 'Total amount requested is required.'
+        );
       }
       if (!formData.intendedUseOfFunds.trim()) {
         errs.push('Intended use of funds, if granted is required.');
-      }
-      if (!formData.amountPayableTo.trim()) errs.push('Amount payable to is required.');
-      if (!formData.accountName.trim()) errs.push('Account Name is required.');
-      if (!formData.accountNumber.trim()) errs.push('Account Number is required.');
-      if (!formData.swiftOrBankDetails.trim()) {
-        errs.push('SWIFT code or bank name, address and branch code is required.');
       }
     } else if (targetStep === 4) {
       if (!formData.declarationAccepted) {
@@ -369,6 +514,7 @@ export default function FundingApplicationForm() {
             type="button"
             onClick={() => {
               setFormData(INITIAL_FORM_DATA);
+              setCountryCode('');
               setStep(1);
               setSubmittedRef(null);
             }}
@@ -425,35 +571,19 @@ export default function FundingApplicationForm() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className={labelClass} htmlFor="dateOfApplication">
-                  Date of Application <span className="text-error">*</span>
-                </label>
-                <input
-                  id="dateOfApplication"
-                  type="date"
-                  required
-                  value={formData.dateOfApplication}
-                  onChange={(e) => updateField('dateOfApplication', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <label className={labelClass} htmlFor="projectName">
-                  Name of the Project <span className="text-error">*</span>
-                </label>
-                <input
-                  id="projectName"
-                  type="text"
-                  required
-                  placeholder="Enter project title"
-                  value={formData.projectName}
-                  onChange={(e) => updateField('projectName', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
+            <div>
+              <label className={labelClass} htmlFor="projectName">
+                Name of the Project <span className="text-error">*</span>
+              </label>
+              <input
+                id="projectName"
+                type="text"
+                required
+                placeholder="Enter project title"
+                value={formData.projectName}
+                onChange={(e) => updateField('projectName', e.target.value)}
+                className={inputClass}
+              />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -719,36 +849,111 @@ export default function FundingApplicationForm() {
               />
             </div>
 
+            {/* Country & Currency Selector */}
+            <div className="bg-surface-canvas rounded-xl px-4 py-3 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-secondary text-xl">public</span>
+                <div>
+                  <label
+                    htmlFor="countryCurrencySelect"
+                    className="block text-xs font-bold uppercase tracking-wider text-brand-navy-dark"
+                  >
+                    Country &amp; Currency <span className="text-error">*</span>
+                  </label>
+                  <p className="text-xs text-on-surface-variant">
+                    Select your country to update all funding amounts and currency symbols.
+                  </p>
+                </div>
+              </div>
+              <div className="sm:min-w-[260px]">
+                <select
+                  id="countryCurrencySelect"
+                  required
+                  value={countryCode}
+                  onChange={(e) => handleCountryChange(e.target.value)}
+                  className={`w-full bg-white border border-border-subtle rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all ${
+                    countryCode ? 'text-brand-navy-dark' : 'text-on-surface-variant'
+                  }`}
+                >
+                  <option value="">Select country &amp; currency...</option>
+                  {COUNTRY_CURRENCIES.map((item) => (
+                    <option key={item.code} value={item.code}>
+                      {item.country} — {item.currencyCode} ({item.symbol})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass} htmlFor="estimatedCosts">
-                  Estimated costs of project <span className="text-error">*</span>
+                  Estimated costs of project
+                  {selectedCurrency ? ` (${selectedCurrency.currencyCode})` : ''}{' '}
+                  <span className="text-error">*</span>
                 </label>
-                <input
-                  id="estimatedCosts"
-                  type="text"
-                  required
-                  placeholder="e.g. ₹2,50,000"
-                  value={formData.estimatedCosts}
-                  onChange={(e) => updateField('estimatedCosts', e.target.value)}
-                  className={inputClass}
-                />
+                <div className="relative">
+                  {selectedCurrency && (
+                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-secondary">
+                      {selectedCurrency.symbol}
+                    </span>
+                  )}
+                  <input
+                    id="estimatedCosts"
+                    type="text"
+                    required
+                    placeholder={
+                      selectedCurrency
+                        ? `e.g. ${selectedCurrency.sampleEstimated}`
+                        : 'Select country & currency first'
+                    }
+                    value={formData.estimatedCosts}
+                    onChange={(e) => updateField('estimatedCosts', e.target.value)}
+                    className={`${inputClass} ${
+                      selectedCurrency
+                        ? selectedCurrency.symbol.length > 1
+                          ? 'pl-11'
+                          : 'pl-9'
+                        : ''
+                    }`}
+                  />
+                </div>
               </div>
 
               <div>
                 <label className={labelClass} htmlFor="totalAmountINR">
-                  Total amount requested in Indian rupees (INR){' '}
+                  Total amount requested
+                  {selectedCurrency
+                    ? ` in ${selectedCurrency.currencyName} (${selectedCurrency.currencyCode})`
+                    : ''}{' '}
                   <span className="text-error">*</span>
                 </label>
-                <input
-                  id="totalAmountINR"
-                  type="text"
-                  required
-                  placeholder="e.g. ₹1,50,000"
-                  value={formData.totalAmountINR}
-                  onChange={(e) => updateField('totalAmountINR', e.target.value)}
-                  className={inputClass}
-                />
+                <div className="relative">
+                  {selectedCurrency && (
+                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-secondary">
+                      {selectedCurrency.symbol}
+                    </span>
+                  )}
+                  <input
+                    id="totalAmountINR"
+                    type="text"
+                    required
+                    placeholder={
+                      selectedCurrency
+                        ? `e.g. ${selectedCurrency.sampleRequested}`
+                        : 'Select country & currency first'
+                    }
+                    value={formData.totalAmountINR}
+                    onChange={(e) => updateField('totalAmountINR', e.target.value)}
+                    className={`${inputClass} ${
+                      selectedCurrency
+                        ? selectedCurrency.symbol.length > 1
+                          ? 'pl-11'
+                          : 'pl-9'
+                        : ''
+                    }`}
+                  />
+                </div>
               </div>
             </div>
 
@@ -775,7 +980,9 @@ export default function FundingApplicationForm() {
                       <th className="py-3 px-3 w-16">S.No</th>
                       <th className="py-3 px-3">Description</th>
                       <th className="py-3 px-3 w-28">Quantity</th>
-                      <th className="py-3 px-3 w-36">Costs</th>
+                      <th className="py-3 px-3 w-36">
+                        Costs{selectedCurrency ? ` (${selectedCurrency.symbol})` : ''}
+                      </th>
                       <th className="py-3 px-3 w-20 text-center">Action</th>
                     </tr>
                   </thead>
@@ -808,15 +1015,28 @@ export default function FundingApplicationForm() {
                           />
                         </td>
                         <td className="py-2.5 px-3">
-                          <input
-                            type="text"
-                            placeholder="₹ Amount"
-                            value={row.costs}
-                            onChange={(e) =>
-                              updateCostRow(row.id, 'costs', e.target.value)
-                            }
-                            className="w-full bg-surface-canvas border border-border-subtle rounded-md px-2.5 py-1.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-secondary"
-                          />
+                          <div className="relative">
+                            {selectedCurrency && (
+                              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-xs font-bold text-secondary">
+                                {selectedCurrency.symbol}
+                              </span>
+                            )}
+                            <input
+                              type="text"
+                              placeholder="Amount"
+                              value={row.costs}
+                              onChange={(e) =>
+                                updateCostRow(row.id, 'costs', e.target.value)
+                              }
+                              className={`w-full bg-surface-canvas border border-border-subtle rounded-md ${
+                                selectedCurrency
+                                  ? selectedCurrency.symbol.length > 1
+                                    ? 'pl-9'
+                                    : 'pl-7'
+                                  : 'pl-2.5'
+                              } pr-2.5 py-1.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-secondary`}
+                            />
+                          </div>
                         </td>
                         <td className="py-2.5 px-3 text-center">
                           <button
@@ -862,95 +1082,6 @@ export default function FundingApplicationForm() {
                   placeholder="List any other grants, donors, or internal contributions (if applicable)"
                   value={formData.otherFundingSources}
                   onChange={(e) => updateField('otherFundingSources', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-            </div>
-
-            {/* Bank & Transfer Details */}
-            <div className="p-4 sm:p-5 rounded-xl bg-surface-canvas border border-border-subtle space-y-4">
-              <div>
-                <h3 className="font-title-lg text-base font-bold text-brand-navy-dark">
-                  Amount Payable &amp; Bank Transfer Details
-                </h3>
-                <p className="text-xs text-on-surface-variant mt-0.5">
-                  We prefer online transfer to beneficiary. Please provide the following details:
-                </p>
-              </div>
-
-              <div>
-                <label className={labelClass} htmlFor="amountPayableTo">
-                  Amount payable to <span className="text-error">*</span>
-                </label>
-                <input
-                  id="amountPayableTo"
-                  type="text"
-                  required
-                  placeholder="Beneficiary organisation or payee name"
-                  value={formData.amountPayableTo}
-                  onChange={(e) => updateField('amountPayableTo', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className={labelClass} htmlFor="accountName">
-                    Account Name <span className="text-error">*</span>
-                  </label>
-                  <input
-                    id="accountName"
-                    type="text"
-                    required
-                    placeholder="Bank account holder name"
-                    value={formData.accountName}
-                    onChange={(e) => updateField('accountName', e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-
-                <div>
-                  <label className={labelClass} htmlFor="accountNumber">
-                    Account Number <span className="text-error">*</span>
-                  </label>
-                  <input
-                    id="accountNumber"
-                    type="text"
-                    required
-                    placeholder="Bank account number"
-                    value={formData.accountNumber}
-                    onChange={(e) => updateField('accountNumber', e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className={labelClass} htmlFor="swiftOrBankDetails">
-                  SWIFT code or bank name, address and branch code{' '}
-                  <span className="text-error">*</span>
-                </label>
-                <textarea
-                  id="swiftOrBankDetails"
-                  rows={2}
-                  required
-                  placeholder="Enter SWIFT / IFSC code, bank name, branch address, and branch code"
-                  value={formData.swiftOrBankDetails}
-                  onChange={(e) => updateField('swiftOrBankDetails', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <label className={labelClass} htmlFor="fcraRegistration">
-                  FCRA registration number/date
-                </label>
-                <input
-                  id="fcraRegistration"
-                  type="text"
-                  placeholder="Enter FCRA registration number and date (if applicable)"
-                  value={formData.fcraRegistration}
-                  onChange={(e) => updateField('fcraRegistration', e.target.value)}
                   className={inputClass}
                 />
               </div>
@@ -1155,7 +1286,6 @@ export default function FundingApplicationForm() {
                   Step 1 — Applicant &amp; Organisation Details
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-on-surface-variant">
-                  <p><strong className="text-brand-navy-dark">Date:</strong> {formData.dateOfApplication}</p>
                   <p><strong className="text-brand-navy-dark">Project:</strong> {formData.projectName}</p>
                   <p><strong className="text-brand-navy-dark">Organisation:</strong> {formData.organisationName}</p>
                   <p><strong className="text-brand-navy-dark">Project Lead:</strong> {formData.projectLead}</p>
@@ -1186,18 +1316,26 @@ export default function FundingApplicationForm() {
                   Step 3 — Funding &amp; Financial Details
                 </h4>
                 <div className="space-y-1.5 text-on-surface-variant">
+                  <p>
+                    <strong className="text-brand-navy-dark">Country / Currency:</strong>{' '}
+                    {selectedCurrency
+                      ? `${selectedCurrency.country} (${selectedCurrency.currencyCode} ${selectedCurrency.symbol})`
+                      : 'Not selected'}
+                  </p>
                   <p><strong className="text-brand-navy-dark">Funding Details:</strong> {formData.fundingDetails}</p>
-                  <p><strong className="text-brand-navy-dark">Estimated Costs:</strong> {formData.estimatedCosts}</p>
-                  <p><strong className="text-brand-navy-dark">Total Requested (INR):</strong> {formData.totalAmountINR}</p>
+                  <p>
+                    <strong className="text-brand-navy-dark">Estimated Costs:</strong>{' '}
+                    {formatWithCurrency(formData.estimatedCosts, selectedCurrency)}
+                  </p>
+                  <p>
+                    <strong className="text-brand-navy-dark">
+                      Total Requested{selectedCurrency ? ` (${selectedCurrency.currencyCode})` : ''}:
+                    </strong>{' '}
+                    {formatWithCurrency(formData.totalAmountINR, selectedCurrency)}
+                  </p>
                   <p><strong className="text-brand-navy-dark">Intended Use:</strong> {formData.intendedUseOfFunds}</p>
                   {formData.otherFundingSources && (
                     <p><strong className="text-brand-navy-dark">Other Funding Sources:</strong> {formData.otherFundingSources}</p>
-                  )}
-                  <p><strong className="text-brand-navy-dark">Payable To:</strong> {formData.amountPayableTo}</p>
-                  <p><strong className="text-brand-navy-dark">Account Name / No:</strong> {formData.accountName} / {formData.accountNumber}</p>
-                  <p><strong className="text-brand-navy-dark">Bank / SWIFT:</strong> {formData.swiftOrBankDetails}</p>
-                  {formData.fcraRegistration && (
-                    <p><strong className="text-brand-navy-dark">FCRA:</strong> {formData.fcraRegistration}</p>
                   )}
                 </div>
                 <div className="mt-2 overflow-x-auto border border-border-subtle rounded-lg">
@@ -1207,7 +1345,9 @@ export default function FundingApplicationForm() {
                         <th className="p-2">S.No</th>
                         <th className="p-2">Description</th>
                         <th className="p-2">Quantity</th>
-                        <th className="p-2">Costs</th>
+                        <th className="p-2">
+                          Costs{selectedCurrency ? ` (${selectedCurrency.symbol})` : ''}
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border-subtle">
@@ -1216,7 +1356,7 @@ export default function FundingApplicationForm() {
                           <td className="p-2">{idx + 1}</td>
                           <td className="p-2">{r.description}</td>
                           <td className="p-2">{r.quantity}</td>
-                          <td className="p-2">{r.costs}</td>
+                          <td className="p-2">{formatWithCurrency(r.costs, selectedCurrency)}</td>
                         </tr>
                       ))}
                     </tbody>

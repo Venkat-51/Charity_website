@@ -2,15 +2,21 @@ export interface NavLink {
   label: string;
   href: string;
   key: string;
+  children?: NavLink[];
 }
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/', key: 'home' },
-  { label: 'About Us', href: '/about-us', key: 'about-us' },
+  {
+    label: 'About Us',
+    href: '/about-us',
+    key: 'about-us',
+    children: [{ label: 'RISE 24', href: '/rise-24', key: 'rise-24' }],
+  },
   { label: 'Committee', href: '/committee', key: 'committee' },
   { label: 'MMI', href: '/MMI', key: 'MMI' },
   { label: 'Rise Careers', href: '/rise-careers', key: 'rise-careers' },
-  { label: 'Resources', href: '/resources', key: 'resources' },
+  { label: 'Funding & Applications', href: '/resources', key: 'resources' },
   { label: 'Gallery', href: '/gallery', key: 'gallery' },
   { label: 'Contact', href: '/contact', key: 'contact' },
 ];
@@ -50,6 +56,12 @@ export const SEARCH_INDEX: SearchItem[] = [
     category: 'Page',
   },
   {
+    title: 'RISE 24 — 24-Hour Non-Stop Webinar Series',
+    description: 'Highlights from our 2020 and 2021 RISE 24 fundraising webinar series.',
+    href: '/rise-24',
+    category: 'Page',
+  },
+  {
     title: 'Executive Committee & Board of Trustees',
     description: 'Meet the 4 Executive Officers and 6 Trustees leading RISE Foundation UK.',
     href: '/committee',
@@ -68,10 +80,10 @@ export const SEARCH_INDEX: SearchItem[] = [
     category: 'Programme',
   },
   {
-    title: 'Useful Resources & Grant Application (RF-APP-2026)',
-    description: 'Download and preview the Project Proposal and Funding Application Form.',
+    title: 'Funding & Applications — Project Proposal & Funding Form',
+    description: 'Complete the 4-step Project Proposal and Funding Application Form.',
     href: '/resources',
-    category: 'Resources',
+    category: 'Funding & Applications',
   },
   {
     title: 'Community Gallery',

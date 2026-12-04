@@ -35,7 +35,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'varadhan',
     name: 'Dr Balaji Varadhan',
-    role: 'Vice-President & Clinical Advisor',
+    role: 'Vice-President',
     roleBadge: 'VICE-PRESIDENT',
     category: 'executive',
     badgeColor: '#4a90a4',
@@ -69,7 +69,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'prasad',
     name: 'Gamma Manohara Prasad',
-    role: 'Treasurer & Financial Governance',
+    role: 'Treasurer',
     roleBadge: 'TREASURER',
     category: 'executive',
     badgeColor: '#4a90a4',
@@ -86,7 +86,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'sundaram',
     name: 'Dr Premkumar Sundaram',
-    role: 'Trustee & Clinical Lead',
+    role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
     badgeColor: '#047857',
@@ -103,7 +103,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'seetharaman',
     name: 'Suresh Seetharaman',
-    role: 'Trustee & Community Operations',
+    role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
     badgeColor: '#047857',
@@ -120,7 +120,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'nambi',
     name: 'Dr Balamurugan Nambi',
-    role: 'Trustee & Clinical Lead',
+    role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
     badgeColor: '#047857',
@@ -137,7 +137,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'durairaj',
     name: 'Dr Saravanan Durairaj',
-    role: 'Trustee & Academic Lead',
+    role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
     badgeColor: '#047857',
@@ -154,7 +154,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'sridhar',
     name: 'Dr Thiagarajan Sridhar',
-    role: 'Trustee & Clinical Lead',
+    role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
     badgeColor: '#047857',
@@ -171,7 +171,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   {
     id: 'rayan',
     name: 'Dr Faizal M Rayan',
-    role: 'Trustee & Clinical Lead',
+    role: 'Trustee',
     roleBadge: 'TRUSTEE',
     category: 'trustees',
     badgeColor: '#047857',
@@ -183,6 +183,40 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
       "Oversees medical mentorship modules, community health camp delivery, and clinical leadership strategies within RISE Foundation's core philanthropic focus areas.",
     bio: [
       'Dr Faizal M Rayan is a Trustee championing medical student mentorship, clinical skill seminars, and charitable volunteer mobilisation across Leicester and the surrounding East Midlands communities.',
+    ],
+  },
+];
+
+export interface CommitteeHistoryEntry {
+  badge: string;
+  name: string;
+  designation: string;
+  category: string;
+  isCurrent?: boolean;
+}
+
+export interface CommitteeHistoryGroup {
+  label: string;
+  subtitle: string;
+  entries: CommitteeHistoryEntry[];
+}
+
+/**
+ * Officer / Presidential Leadership History.
+ * Source: https://risefoundationuk.com/ & Charity Commission (1190740).
+ */
+export const COMMITTEE_HISTORY: CommitteeHistoryGroup[] = [
+  {
+    label: '2020s',
+    subtitle: '1 President',
+    entries: [
+      {
+        badge: '2023',
+        name: 'Kaviarasan Karunanidhi',
+        designation: 'President • Leicestershire',
+        category: '2023 - ',
+        isCurrent: true,
+      },
     ],
   },
 ];
