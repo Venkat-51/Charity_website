@@ -219,7 +219,7 @@ export const COMMITTEE_HISTORY: CommitteeHistoryGroup[] = [
       },
       {
         badge: '2023',
-        name: 'Kaviarasan Karunanidhi',
+        name: 'Mr. Kaviarasan Karunanidhi',
         designation: 'President • Leicestershire',
         category: '2023 - ',
         isCurrent: true,

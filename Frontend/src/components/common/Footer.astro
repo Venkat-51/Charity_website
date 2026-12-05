@@ -52,40 +52,42 @@ import { NAV_LINKS, SITE_INFO } from '../../data/navigation';
         </div>
       </div>
 
-      <div class="lg:col-span-2 flex flex-col gap-3">
-        <h4 class="text-sm text-white font-bold tracking-tight">Get Involved</h4>
-        <ul class="flex flex-col gap-2 text-sm text-slate-400">
-          <li>
-            <a class="hover:text-accent-gold transition-colors" href="/contact">Volunteer</a>
-          </li>
-          <li>
-            <a class="hover:text-accent-gold transition-colors" href="/donate">
-              Donate
-            </a>
-          </li>
-          <li>
-            <a class="hover:text-accent-gold transition-colors" href="/MMI">MMI Practice Day</a>
-          </li>
-          <li>
-            <a class="hover:text-accent-gold transition-colors" href="/rise-careers">Career Mentorship</a>
-          </li>
-        </ul>
-      </div>
+      <div class="sm:col-span-2 md:col-span-2 lg:col-span-5 grid grid-cols-2 gap-x-6 gap-y-6">
+        <div class="flex flex-col gap-3 min-w-0">
+          <h4 class="text-sm text-white font-bold tracking-tight">Get Involved</h4>
+          <ul class="flex flex-col gap-2 text-sm text-slate-400">
+            <li>
+              <a class="hover:text-accent-gold transition-colors" href="/contact">Volunteer</a>
+            </li>
+            <li>
+              <a class="hover:text-accent-gold transition-colors" href="/donate">
+                Donate
+              </a>
+            </li>
+            <li>
+              <a class="hover:text-accent-gold transition-colors" href="/MMI">MMI Practice Day</a>
+            </li>
+            <li>
+              <a class="hover:text-accent-gold transition-colors" href="/rise-careers">Career Mentorship</a>
+            </li>
+          </ul>
+        </div>
 
-      <div class="lg:col-span-3 flex flex-col gap-3">
-        <h4 class="text-sm text-white font-bold tracking-tight">Contact &amp; Support</h4>
-        <div class="flex flex-col gap-2.5 mt-1 text-xs text-slate-300">
-          <a class="hover:text-white transition-colors flex items-center gap-2" href={SITE_INFO.phoneHref}>
-            <span class="material-symbols-outlined text-[16px] text-accent-gold">call</span>
-            <span>Helpline: {SITE_INFO.phone}</span>
-          </a>
-          <a class="hover:text-white transition-colors flex items-center gap-2" href={SITE_INFO.emailHref}>
-            <span class="material-symbols-outlined text-[16px] text-emerald-400">mail</span>
-            <span>{SITE_INFO.email}</span>
-          </a>
-          <div class="flex items-start gap-2">
-            <span class="material-symbols-outlined text-[16px] text-accent-gold">location_on</span>
-            <span>{SITE_INFO.region}</span>
+        <div class="flex flex-col gap-3 min-w-0">
+          <h4 class="text-sm text-white font-bold tracking-tight">Contact &amp; Support</h4>
+          <div class="flex flex-col gap-2.5 mt-1 text-xs text-slate-300">
+            <a class="hover:text-white transition-colors flex items-center gap-2" href={SITE_INFO.phoneHref}>
+              <span class="material-symbols-outlined text-[16px] text-accent-gold shrink-0">call</span>
+              <span>Helpline: {SITE_INFO.phone}</span>
+            </a>
+            <a class="hover:text-white transition-colors flex items-center gap-2 min-w-0" href={SITE_INFO.emailHref}>
+              <span class="material-symbols-outlined text-[16px] text-emerald-400 shrink-0">mail</span>
+              <span class="break-all">{SITE_INFO.email}</span>
+            </a>
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[16px] text-accent-gold shrink-0">location_on</span>
+              <span>{SITE_INFO.region}</span>
+            </div>
           </div>
         </div>
       </div>
