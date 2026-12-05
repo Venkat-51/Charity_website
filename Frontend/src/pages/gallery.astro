@@ -3,7 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CommunityGallery from '../components/gallery/CommunityGallery';
 ---
 
-<BaseLayout title="Community Gallery | RISE Foundation UK">
+<BaseLayout
+  title="Community Gallery | RISE Foundation UK"
+  description="Browse photographs from RISE Foundation UK's MMI Practice Days, career guidance workshops, community health fairs, and fundraising events in Leicestershire."
+>
   <div class="flex flex-col w-full">
     <!-- Interactive Gallery & Lightbox React Island -->
     <CommunityGallery client:load />
