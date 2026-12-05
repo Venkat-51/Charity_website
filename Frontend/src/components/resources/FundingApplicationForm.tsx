@@ -150,7 +150,7 @@ interface FormData {
   fundingDetails: string;
   estimatedCosts: string;
   costBreakdown: CostRow[];
-  totalAmountINR: string;
+  totalAmountRequested: string;
   intendedUseOfFunds: string;
   otherFundingSources: string;
   amountPayableTo: string;
@@ -191,7 +191,7 @@ const INITIAL_FORM_DATA: FormData = {
   fundingDetails: '',
   estimatedCosts: '',
   costBreakdown: [{ id: 1, description: '', quantity: '', costs: '' }],
-  totalAmountINR: '',
+  totalAmountRequested: '',
   intendedUseOfFunds: '',
   otherFundingSources: '',
   amountPayableTo: '',
@@ -206,6 +206,16 @@ const INITIAL_FORM_DATA: FormData = {
 
 const inputClass =
   'w-full bg-surface-canvas border border-border-subtle rounded-lg px-3.5 py-2.5 font-body-md text-sm text-brand-navy-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all placeholder:text-outline';
+
+function sanitizeNumericInput(value: string, allowDecimal = true): string {
+  if (!allowDecimal) {
+    return value.replace(/[^0-9]/g, '');
+  }
+  const cleaned = value.replace(/[^0-9.]/g, '');
+  const dotIndex = cleaned.indexOf('.');
+  if (dotIndex === -1) return cleaned;
+  return cleaned.slice(0, dotIndex + 1) + cleaned.slice(dotIndex + 1).replace(/\./g, '');
+}
 
 const labelClass = 'block font-label-lg text-sm font-semibold text-brand-navy-dark mb-1.5';
 
@@ -235,7 +245,7 @@ export default function FundingApplicationForm() {
     setFormData((prev) => ({
       ...prev,
       estimatedCosts: convertAmountString(prev.estimatedCosts, prevCurrency, nextCurrency),
-      totalAmountINR: convertAmountString(prev.totalAmountINR, prevCurrency, nextCurrency),
+      totalAmountRequested: convertAmountString(prev.totalAmountRequested, prevCurrency, nextCurrency),
       costBreakdown: prev.costBreakdown.map((row) => ({
         ...row,
         costs: convertAmountString(row.costs, prevCurrency, nextCurrency),
@@ -408,7 +418,7 @@ export default function FundingApplicationForm() {
       if (!hasValidCostRow) {
         errs.push('Please complete at least one row in the Breakdown of costs table.');
       }
-      if (!formData.totalAmountINR.trim()) {
+      if (!formData.totalAmountRequested.trim()) {
         errs.push(
           selectedCurrency
             ? `Total amount requested in ${selectedCurrency.currencyName} (${selectedCurrency.currencyCode}) is required.`
@@ -901,6 +911,7 @@ export default function FundingApplicationForm() {
                   <input
                     id="estimatedCosts"
                     type="text"
+                    inputMode="decimal"
                     required
                     placeholder={
                       selectedCurrency
@@ -908,7 +919,9 @@ export default function FundingApplicationForm() {
                         : 'Select country & currency first'
                     }
                     value={formData.estimatedCosts}
-                    onChange={(e) => updateField('estimatedCosts', e.target.value)}
+                    onChange={(e) =>
+                      updateField('estimatedCosts', sanitizeNumericInput(e.target.value))
+                    }
                     className={`${inputClass} ${
                       selectedCurrency
                         ? selectedCurrency.symbol.length > 1
@@ -921,7 +934,7 @@ export default function FundingApplicationForm() {
               </div>
 
               <div>
-                <label className={labelClass} htmlFor="totalAmountINR">
+                <label className={labelClass} htmlFor="totalAmountRequested">
                   Total amount requested
                   {selectedCurrency
                     ? ` in ${selectedCurrency.currencyName} (${selectedCurrency.currencyCode})`
@@ -935,16 +948,19 @@ export default function FundingApplicationForm() {
                     </span>
                   )}
                   <input
-                    id="totalAmountINR"
+                    id="totalAmountRequested"
                     type="text"
+                    inputMode="decimal"
                     required
                     placeholder={
                       selectedCurrency
                         ? `e.g. ${selectedCurrency.sampleRequested}`
                         : 'Select country & currency first'
                     }
-                    value={formData.totalAmountINR}
-                    onChange={(e) => updateField('totalAmountINR', e.target.value)}
+                    value={formData.totalAmountRequested}
+                    onChange={(e) =>
+                      updateField('totalAmountRequested', sanitizeNumericInput(e.target.value))
+                    }
                     className={`${inputClass} ${
                       selectedCurrency
                         ? selectedCurrency.symbol.length > 1
@@ -1006,10 +1022,15 @@ export default function FundingApplicationForm() {
                         <td className="py-2.5 px-3">
                           <input
                             type="text"
+                            inputMode="numeric"
                             placeholder="Qty"
                             value={row.quantity}
                             onChange={(e) =>
-                              updateCostRow(row.id, 'quantity', e.target.value)
+                              updateCostRow(
+                                row.id,
+                                'quantity',
+                                sanitizeNumericInput(e.target.value, false)
+                              )
                             }
                             className="w-full bg-surface-canvas border border-border-subtle rounded-md px-2.5 py-1.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-secondary"
                           />
@@ -1023,10 +1044,15 @@ export default function FundingApplicationForm() {
                             )}
                             <input
                               type="text"
+                              inputMode="decimal"
                               placeholder="Amount"
                               value={row.costs}
                               onChange={(e) =>
-                                updateCostRow(row.id, 'costs', e.target.value)
+                                updateCostRow(
+                                  row.id,
+                                  'costs',
+                                  sanitizeNumericInput(e.target.value)
+                                )
                               }
                               className={`w-full bg-surface-canvas border border-border-subtle rounded-md ${
                                 selectedCurrency
@@ -1331,7 +1357,7 @@ export default function FundingApplicationForm() {
                     <strong className="text-brand-navy-dark">
                       Total Requested{selectedCurrency ? ` (${selectedCurrency.currencyCode})` : ''}:
                     </strong>{' '}
-                    {formatWithCurrency(formData.totalAmountINR, selectedCurrency)}
+                    {formatWithCurrency(formData.totalAmountRequested, selectedCurrency)}
                   </p>
                   <p><strong className="text-brand-navy-dark">Intended Use:</strong> {formData.intendedUseOfFunds}</p>
                   {formData.otherFundingSources && (

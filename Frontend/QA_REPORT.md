@@ -68,7 +68,7 @@
   - Sticky header (`sticky top-0`) with single-line mobile utility bar, responsive `tree.png` + `logo.jpeg` placement, and scrollable mobile drawer anchored to `top-full`.
 - **Homepage Hero** ([index.astro](file:///c:/Users/acer/OneDrive/Desktop/Charity%20Website/Frontend/src/pages/index.astro)):
   - Headline: *"Empowering Communities. Building Healthier Futures."*
-  - Authentic RISE Foundation community group photograph (`DSC_0943-1024x683.jpg`), floating `500+` impact card, `Get Involved` and `Explore Our MMI` CTAs.
+  - Authentic RISE Foundation community group photograph (`DSC_0943-1024x683.jpg`), floating `1000+` impact card, `Get Involved` and `Explore Our MMI` CTAs.
 - **Donate Page** ([donate.astro](file:///c:/Users/acer/OneDrive/Desktop/Charity%20Website/Frontend/src/pages/donate.astro), [DonationWidget.tsx](file:///c:/Users/acer/OneDrive/Desktop/Charity%20Website/Frontend/src/components/donate/DonationWidget.tsx)):
   - Linked from header, footer, and search index; connects to RISE Foundation UK's official PayPal/Card donation button (`SY9527V3F76EA`).
 - **Contact Form** ([ContactForm.tsx](file:///c:/Users/acer/OneDrive/Desktop/Charity%20Website/Frontend/src/components/contact/ContactForm.tsx)):
